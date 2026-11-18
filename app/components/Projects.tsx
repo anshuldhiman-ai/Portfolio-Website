@@ -54,7 +54,7 @@ export default function Projects() {
               <span className="font-handlee text-purple-300">projects</span>
             </h2>
             <p className="max-w-2xl text-base leading-relaxed text-white/60">
-              Three shipped end-to-end projects. Click any card for the engineering write-up — what broke, how I fixed it, what I'd build next.
+              Four shipped end-to-end projects. Click any card for the engineering write-up — what broke, how I fixed it, what I'd build next.
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/65">

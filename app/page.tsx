@@ -155,6 +155,9 @@ export default function Home() {
         <Skills />
 
         <div className="section-divider" />
+        <Tools />
+
+        <div className="section-divider" />
         <Blog />
 
         <div className="section-divider" />

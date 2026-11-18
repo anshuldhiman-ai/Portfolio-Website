@@ -51,9 +51,10 @@ originally from Hamirpur, Himachal Pradesh.
   - Montessori Cambridge School (Class XII: 61%, Class X: 84.67%)
 
 \x1b[1mFeatured Projects\x1b[0m
+  - Currency Counter using OpenCV & YOLOv8 (98.4% mAP@0.5)
+  - NeuralRAG (Evaluated Multi-Agent RAG Pipeline)
   - Batua (Personal AI Finance Manager)
-  - Currency Counter using OpenCV (YOLOv8 + ONNX Runtime)
-  - FormatFlow (Containerized File Converter)
+  - FormatFlow (Containerized File Converter Engine)
 
 \x1b[90m"Build practical solutions, learn through real implementation."\x1b[0m`;
         }

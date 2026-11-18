@@ -31,14 +31,15 @@ export default function Navigation() {
       setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
       setCompact(window.scrollY > 24);
 
-      const sections = ['home', 'contact', 'certificates', 'coding-stats', 'skills', 'projects', 'about'];
+      const sections = ['contact', 'coding-stats', 'certificates', 'blog', 'tools', 'skills', 'projects', 'about', 'home'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (!el) continue;
 
         const rect = el.getBoundingClientRect();
         if (rect.top <= 180) {
-          setActiveSection(section);
+          // If in tools section, map active indicator to skills if tools is not in nav
+          setActiveSection(section === 'tools' ? 'skills' : section);
           break;
         }
       }
@@ -78,16 +79,7 @@ export default function Navigation() {
           className="group relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-purple-400/40 bg-gradient-to-br from-purple-600/30 via-cyan-500/20 to-emerald-500/30 text-sm font-semibold text-white shadow-md transition-all hover:scale-105 hover:border-purple-300 focus-visible:ring-2 focus-visible:ring-purple-300"
           aria-label="Scroll to home"
         >
-          <img
-            src="/profile.jpg"
-            alt="Anshul Dhiman"
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={(e) => {
-              // Hide image if not found yet, showing clean glowing AD initials fallback
-              (e.target as HTMLElement).style.display = 'none';
-            }}
-          />
-          <span className="font-tech text-xs tracking-wider">AD</span>
+          <span className="font-tech text-xs font-bold tracking-wider text-purple-200 group-hover:text-cyan-200 transition-colors">AD</span>
         </button>
 
         <div className="hidden items-center gap-1 md:flex">

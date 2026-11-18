@@ -55,7 +55,7 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Anshul Dhiman',
   url: siteUrl,
-  image: `${siteUrl}/profile.jpg`,
+  image: `${siteUrl}/og-image.png`,
   jobTitle: 'AI / ML Engineer & B.Tech CSE (AI & ML) Student',
   worksFor: {
     '@type': 'EducationalOrganization',
@@ -90,8 +90,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="icon" href="/profile.png" />
-        <link rel="apple-touch-icon" href="/profile.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

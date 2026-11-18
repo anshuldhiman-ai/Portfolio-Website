@@ -308,8 +308,8 @@ export default function Terminal({ onCommand, onMinimize, originX = typeof windo
                  : '0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px -12px rgba(0,0,0,0.8)'
             }}
           >
-            {/* Subtle Noise Texture */}
-            <div className="absolute inset-0 opacity-[0.015] pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }} />
+            {/* Subtle Texture Overlay */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
 
             {/* ── macOS Title Bar ── */}
             <div 

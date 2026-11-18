@@ -14,7 +14,7 @@ export const certificates: Certificate[] = [
     title: 'Introduction to Artificial Intelligence',
     issuer: 'Infosys Springboard',
     date: 'Mar 2026',
-    image: '/certificates/mooc.jpg',
+    image: '/certificates/MOOC.jpg',
     description: 'Core concepts of Artificial Intelligence, neural networks, search algorithms, knowledge representation, and ML fundamentals.',
   },
   {

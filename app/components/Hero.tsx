@@ -6,11 +6,16 @@ import { ArrowDown, Download, Github, Linkedin, Mail, Sparkles, Code, Zap, Targe
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
-  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const colorClasses: Record<string, string> = {
+    purple: 'text-purple-400',
+    yellow: 'text-amber-400',
+    emerald: 'text-emerald-400',
+  };
 
   const FloatingIcon = ({ Icon, x, y, delay, color }: { Icon: any; x: string; y: string; delay: number; color: string }) => (
     <motion.div
@@ -31,7 +36,7 @@ export default function Hero() {
           delay,
         }}
       >
-        <Icon className={`h-8 w-8 text-${color}-400 opacity-50`} />
+        <Icon className={`h-8 w-8 ${colorClasses[color] || 'text-purple-400'} opacity-50`} />
       </motion.div>
     </motion.div>
   );
@@ -235,7 +240,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* RIGHT SIDE: CENTERED PROFESSIONAL PROFILE PICTURE */}
+        {/* RIGHT SIDE: CYBERNETIC AI DEVELOPER EMBLEM */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={mounted ? { opacity: 1, scale: 1, y: 0 } : {}}
@@ -246,57 +251,83 @@ export default function Hero() {
             {/* Enhanced Glowing Ambient Halo */}
             <motion.div
               animate={{
-                scale: [1, 1.1, 1],
+                scale: [1, 1.12, 1],
                 rotate: [0, 5, -5, 0],
               }}
               transition={{
-                duration: 4,
+                duration: 5,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              className="absolute -inset-4 rounded-full bg-gradient-to-r from-purple-500 via-cyan-400 to-emerald-400 opacity-60 blur-2xl transition-all duration-500 group-hover:opacity-90 group-hover:blur-3xl"
+              className="absolute -inset-4 rounded-full bg-gradient-to-r from-purple-500/50 via-cyan-400/40 to-emerald-400/50 opacity-60 blur-2xl transition-all duration-500 group-hover:opacity-90 group-hover:blur-3xl"
             />
 
-            {/* Circular Headshot Container */}
+            {/* Circular Cyber Monogram Container */}
             <motion.div
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.03 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-2 border-white/25 bg-[#ffffff] shadow-2xl backdrop-blur-xl sm:h-72 sm:w-72 md:h-80 md:w-80"
+              className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-2 border-white/20 bg-gradient-to-b from-[#161622] via-[#0d0d16] to-[#08080d] shadow-2xl backdrop-blur-2xl sm:h-72 sm:w-72 md:h-80 md:w-80"
             >
-              {!imgError ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src="/profile.jpg"
-                  alt="Anshul Dhiman Profile Picture"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center bg-[#12121a] text-center h-full w-full">
-                  <span className="font-tech text-4xl font-bold tracking-widest text-purple-300">AD</span>
-                  <span className="mt-1 text-xs uppercase tracking-wider text-white/50">Anshul Dhiman</span>
+              {/* Subtle Animated Orbit Rings */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-3 rounded-full border border-dashed border-cyan-400/25 pointer-events-none"
+              />
+              <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-8 rounded-full border border-dotted border-purple-400/20 pointer-events-none"
+              />
+
+              {/* Grid lines background */}
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40 pointer-events-none" />
+
+              {/* Radial Center Glow */}
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.2),transparent_70%)] pointer-events-none" />
+
+              {/* Monogram Badge Content */}
+              <div className="relative z-10 flex flex-col items-center justify-center text-center p-6 select-none">
+                <motion.div
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                  className="relative mb-2"
+                >
+                  <span className="font-tech text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-widest bg-gradient-to-r from-purple-300 via-cyan-200 to-emerald-200 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(34,211,238,0.35)]">
+                    AD
+                  </span>
+                </motion.div>
+                <div className="font-tech text-xs uppercase tracking-[0.28em] text-white/80 font-medium">
+                  Anshul Dhiman
                 </div>
-              )}
-              
+                <div className="mt-1 font-mono text-[10px] tracking-widest uppercase text-cyan-300/70">
+                  AI / ML Systems
+                </div>
+              </div>
+
               {/* Shine effect on hover */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileHover={{ opacity: 1 }}
-                className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent"
+                className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"
               />
             </motion.div>
 
-            {/* Enhanced Status indicator badge */}
+            {/* Top Status Pill: Local-First AI */}
             <motion.div
-              animate={{
-                y: [0, -5, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full border border-white/15 bg-black/85 px-4 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md shadow-xl"
+              animate={{ y: [0, 4, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-2 left-2 flex items-center gap-2 rounded-full border border-cyan-400/25 bg-black/80 px-3.5 py-1 text-[11px] font-medium text-cyan-300 backdrop-blur-md shadow-lg"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
+              <span>Vision & RAG</span>
+            </motion.div>
+
+            {/* Bottom Status Pill: ML Engineer Goal */}
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full border border-emerald-400/25 bg-black/85 px-4 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md shadow-xl"
             >
               <motion.span
                 animate={{ scale: [1, 1.3, 1] }}
