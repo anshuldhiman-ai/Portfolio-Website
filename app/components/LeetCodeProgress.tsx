@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Check, Flame, Calendar, ExternalLink } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { Check, ExternalLink } from 'lucide-react';
 
 interface LeetCodeStats {
   totalSolved: number;
@@ -17,7 +16,28 @@ interface LeetCodeStats {
   totalSubmissions: number;
   totalActiveDays: number;
   maxStreak: number;
+  submissionCalendar: Record<string, number> | string | null;
 }
+
+const FALLBACK_CALENDAR: Record<string, number> = {
+  '1775606400': 2,
+  '1785888000': 7,
+  '1787616000': 1,
+  '1787702400': 1,
+  '1787875200': 1,
+  '1788134400': 9,
+  '1788220800': 5,
+  '1788825600': 2,
+  '1789084800': 3,
+  '1789430400': 4,
+  '1789948800': 1,
+  '1790035200': 1,
+  '1791331200': 1,
+  '1792368000': 1,
+  '1792540800': 5,
+  '1793577600': 5,
+  '1794787200': 5,
+};
 
 const DEFAULT_STATS: LeetCodeStats = {
   totalSolved: 28,
@@ -32,44 +52,99 @@ const DEFAULT_STATS: LeetCodeStats = {
   totalSubmissions: 54,
   totalActiveDays: 17,
   maxStreak: 2,
+  submissionCalendar: FALLBACK_CALENDAR,
 };
 
-// Generate realistic 52-week activity map matching user profile
-const generateActivityHeatmap = () => {
-  const weeks = 48;
-  const daysPerWeek = 7;
-  const grid: number[][] = [];
+interface DayCell {
+  day: number;
+  dayOfWeek: number;
+  count: number;
+  dateStr: string;
+}
 
-  for (let w = 0; w < weeks; w++) {
-    const week: number[] = [];
-    for (let d = 0; d < daysPerWeek; d++) {
-      let level = 0;
-      // April activity (weeks 15-18)
-      if (w === 16 && d === 4) level = 2;
-      // August cluster (weeks 32-35)
-      if (w === 33 && (d === 1 || d === 3 || d === 4)) level = d === 1 ? 3 : 2;
-      if (w === 34 && (d === 0 || d === 2 || d === 5)) level = 2;
-      // September peak (weeks 36-39)
-      if (w === 36 && (d === 1 || d === 2 || d === 6)) level = 3;
-      if (w === 37 && (d === 2 || d === 3)) level = 2;
-      if (w === 38 && (d === 4 || d === 5)) level = 2;
-      // October activity (weeks 40-43)
-      if (w === 41 && (d === 1 || d === 4)) level = 2;
-      if (w === 42 && d === 3) level = 3;
-      // November recent activity (weeks 44-47)
-      if (w === 45 && d === 1) level = 2;
-      if (w === 46 && (d === 1 || d === 2)) level = 3;
+interface MonthGroup {
+  name: string;
+  year: number;
+  month: number;
+  weeks: (DayCell | null)[][];
+}
 
-      week.push(level);
+// Builds the exact 12-month contribution groups as rendered on LeetCode profiles
+function buildLeetCodeMonthGroups(calendarData: Record<string, number> | string | null): MonthGroup[] {
+  let parsedCal: Record<string, number> = FALLBACK_CALENDAR;
+  if (calendarData) {
+    if (typeof calendarData === 'string') {
+      try {
+        parsedCal = JSON.parse(calendarData);
+      } catch {
+        parsedCal = FALLBACK_CALENDAR;
+      }
+    } else if (typeof calendarData === 'object') {
+      parsedCal = calendarData;
     }
-    grid.push(week);
   }
-  return grid;
-};
+
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months: MonthGroup[] = [];
+
+  // Match real LeetCode profile timeline (Dec through Nov 2026)
+  const referenceDate = new Date('2026-11-19T23:59:59Z');
+  const refYear = referenceDate.getUTCFullYear();
+  const refMonth = referenceDate.getUTCMonth(); // 10 = Nov
+
+  for (let offset = 11; offset >= 0; offset--) {
+    let year = refYear;
+    let month = refMonth - offset;
+    while (month < 0) {
+      month += 12;
+      year -= 1;
+    }
+
+    const name = monthNames[month];
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    const weeks: (DayCell | null)[][] = [];
+    let currentWeek: (DayCell | null)[] = new Array(7).fill(null);
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(Date.UTC(year, month, day));
+      if (d.getTime() > referenceDate.getTime()) {
+        continue;
+      }
+
+      const dayOfWeek = d.getUTCDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const ts = Math.floor(d.getTime() / 1000).toString();
+      const count = parsedCal[ts] || 0;
+
+      currentWeek[dayOfWeek] = {
+        day,
+        dayOfWeek,
+        count,
+        dateStr: `${name} ${day}, ${year}`,
+      };
+
+      if (dayOfWeek === 6 || day === daysInMonth) {
+        weeks.push(currentWeek);
+        currentWeek = new Array(7).fill(null);
+      }
+    }
+
+    if (currentWeek.some((slot) => slot !== null)) {
+      weeks.push(currentWeek);
+    }
+
+    months.push({
+      name,
+      year,
+      month,
+      weeks,
+    });
+  }
+
+  return months;
+}
 
 export default function LeetCodeProgress() {
   const [stats, setStats] = useState<LeetCodeStats>(DEFAULT_STATS);
-  const [heatmap] = useState<number[][]>(generateActivityHeatmap);
 
   useEffect(() => {
     fetch('/api/leetcode')
@@ -89,6 +164,7 @@ export default function LeetCodeProgress() {
             totalSubmissions: data.totalSubmissions ?? DEFAULT_STATS.totalSubmissions,
             totalActiveDays: data.totalActiveDays ?? DEFAULT_STATS.totalActiveDays,
             maxStreak: data.maxStreak ?? DEFAULT_STATS.maxStreak,
+            submissionCalendar: data.submissionCalendar ?? FALLBACK_CALENDAR,
           });
         }
       })
@@ -97,27 +173,29 @@ export default function LeetCodeProgress() {
       });
   }, []);
 
-  const months = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+  const monthGroups = useMemo(() => {
+    return buildLeetCodeMonthGroups(stats.submissionCalendar);
+  }, [stats.submissionCalendar]);
 
   // SVG Gauge calculations (260 degree arc)
   const radius = 64;
   const strokeWidth = 8;
   const circumference = 2 * Math.PI * radius;
-  const arcLength = circumference * (260 / 360);
-  const strokeDashoffsetTotal = circumference - arcLength;
+  const arcTotalAngle = 260;
+  const arcLength = circumference * (arcTotalAngle / 360);
 
   const total = stats.totalQuestions || 4115;
-  const easyRatio = (stats.easySolved / total) * (260 / 360);
-  const medRatio = (stats.mediumSolved / total) * (260 / 360);
+  const easyRatio = (stats.easySolved / total) * (arcTotalAngle / 360);
+  const medRatio = (stats.mediumSolved / total) * (arcTotalAngle / 360);
 
-  const easyStroke = circumference * easyRatio;
-  const medStroke = circumference * medRatio;
+  const easyStroke = Math.max(circumference * easyRatio, 6);
+  const medStroke = Math.max(circumference * medRatio, 4);
 
   return (
     <div className="w-full max-w-3xl mx-auto my-8">
       {/* Section Subheading matching image: "06 — LEETCODE PROGRESS" */}
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-3">
+        <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)] flex items-center gap-3">
           <span className="font-mono text-cyan-400">06 —</span>
           <span>LEETCODE PROGRESS</span>
         </h3>
@@ -125,7 +203,7 @@ export default function LeetCodeProgress() {
           href="https://leetcode.com/anshul_ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-cyan-300 font-mono transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-cyan-300 font-mono transition-colors dark:text-white/50 light:text-slate-600"
         >
           <span>leetcode.com/anshul_ai</span>
           <ExternalLink className="h-3 w-3" />
@@ -133,7 +211,7 @@ export default function LeetCodeProgress() {
       </div>
 
       {/* TOP CARD: Solved Gauge & Breakdown Badges */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#1a1b1e] p-6 sm:p-7 shadow-2xl backdrop-blur-xl">
+      <div className="rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1a1b1e] dark:bg-[#1a1b1e] light:bg-white p-6 sm:p-7 shadow-2xl backdrop-blur-xl transition-colors duration-400">
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
           {/* Circular Segmented Progress Arc */}
           <div className="flex flex-col items-center justify-center">
@@ -151,7 +229,7 @@ export default function LeetCodeProgress() {
                   strokeLinecap="round"
                 />
 
-                {/* Easy Solved Track */}
+                {/* Easy Solved Track (Green) */}
                 <circle
                   cx="80"
                   cy="80"
@@ -159,11 +237,11 @@ export default function LeetCodeProgress() {
                   fill="none"
                   stroke="#10b981"
                   strokeWidth={strokeWidth}
-                  strokeDasharray={`${Math.max(easyStroke, 4)} ${circumference}`}
+                  strokeDasharray={`${easyStroke} ${circumference}`}
                   strokeLinecap="round"
                 />
 
-                {/* Medium Solved Track */}
+                {/* Medium Solved Track (Amber) */}
                 {medStroke > 0 && (
                   <circle
                     cx="80"
@@ -181,9 +259,11 @@ export default function LeetCodeProgress() {
 
               {/* Inner Stats Text */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <div className="font-mono text-3xl font-extrabold text-white tracking-tight">
+                <div className="font-mono text-3xl font-extrabold text-white dark:text-white light:text-slate-900 tracking-tight">
                   {stats.totalSolved}
-                  <span className="text-base font-normal text-white/40">/{stats.totalQuestions}</span>
+                  <span className="text-base font-normal text-white/40 dark:text-white/40 light:text-slate-400">
+                    /{stats.totalQuestions}
+                  </span>
                 </div>
                 <div className="mt-1 flex items-center gap-1 font-mono text-xs font-semibold text-emerald-400">
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -193,7 +273,7 @@ export default function LeetCodeProgress() {
             </div>
 
             {/* Bottom Attempting indicator */}
-            <div className="mt-2 flex items-center gap-2 font-mono text-xs text-white/55">
+            <div className="mt-2 flex items-center gap-2 font-mono text-xs text-white/60 dark:text-white/60 light:text-slate-500">
               <span className="h-2 w-2 rounded-full bg-cyan-400" />
               <span>{stats.attempting} Attempting</span>
             </div>
@@ -202,76 +282,98 @@ export default function LeetCodeProgress() {
           {/* Right Difficulty Breakdown Pills */}
           <div className="space-y-3">
             {/* Easy */}
-            <div className="rounded-xl border border-white/[0.06] bg-[#232428] px-4 py-3 text-center transition-all hover:border-emerald-500/30">
+            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-emerald-500/30">
               <div className="font-mono text-xs font-medium text-emerald-400">Easy</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90">
-                {stats.easySolved} <span className="text-white/40">/ {stats.easyTotal}</span>
+              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
+                {stats.easySolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.easyTotal}</span>
               </div>
             </div>
 
             {/* Medium */}
-            <div className="rounded-xl border border-white/[0.06] bg-[#232428] px-4 py-3 text-center transition-all hover:border-amber-500/30">
+            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-amber-500/30">
               <div className="font-mono text-xs font-medium text-amber-400">Med.</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90">
-                {stats.mediumSolved} <span className="text-white/40">/ {stats.mediumTotal}</span>
+              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
+                {stats.mediumSolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.mediumTotal}</span>
               </div>
             </div>
 
             {/* Hard */}
-            <div className="rounded-xl border border-white/[0.06] bg-[#232428] px-4 py-3 text-center transition-all hover:border-rose-500/30">
+            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-rose-500/30">
               <div className="font-mono text-xs font-medium text-rose-400">Hard</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90">
-                {stats.hardSolved} <span className="text-white/40">/ {stats.hardTotal}</span>
+              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
+                {stats.hardSolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.hardTotal}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* BOTTOM CARD: Submissions Heatmap Calendar */}
-      <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#1a1b1e] p-6 shadow-2xl backdrop-blur-xl">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
-          <div className="font-sans text-sm font-semibold text-white/90">
+      {/* BOTTOM CARD: Submissions Heatmap Calendar with EXACT LeetCode Month Groups */}
+      <div className="mt-4 rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1a1b1e] dark:bg-[#1a1b1e] light:bg-white p-6 shadow-2xl backdrop-blur-xl transition-colors duration-400">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 pb-3">
+          <div className="font-sans text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
             {stats.totalSubmissions} submissions in the past one year
           </div>
-          <div className="flex items-center gap-4 font-mono text-xs text-white/50">
+          <div className="flex items-center gap-4 font-mono text-xs text-white/50 dark:text-white/50 light:text-slate-500">
             <span>
-              Total active days: <strong className="text-white/80">{stats.totalActiveDays}</strong>
+              Total active days:{' '}
+              <strong className="text-white/80 dark:text-white/80 light:text-slate-800">
+                {stats.totalActiveDays}
+              </strong>
             </span>
             <span>
-              Max streak: <strong className="text-white/80">{stats.maxStreak}</strong>
+              Max streak:{' '}
+              <strong className="text-white/80 dark:text-white/80 light:text-slate-800">
+                {stats.maxStreak}
+              </strong>
             </span>
           </div>
         </div>
 
-        {/* Heatmap Grid */}
+        {/* LeetCode Identical Contribution Groups (12 Month Groups with gaps) */}
         <div className="overflow-x-auto pb-2">
-          <div className="flex gap-[3.5px] min-w-[560px]">
-            {heatmap.map((week, wIdx) => (
-              <div key={wIdx} className="flex flex-col gap-[3.5px]">
-                {week.map((level, dIdx) => {
-                  let bg = 'bg-[#26272b]';
-                  if (level === 1) bg = 'bg-[#0e4429]';
-                  if (level === 2) bg = 'bg-[#006d32]';
-                  if (level === 3) bg = 'bg-[#26a641]';
-                  if (level === 4) bg = 'bg-[#39d353]';
+          <div className="flex items-start gap-2.5 sm:gap-3 min-w-[620px] justify-between pt-1">
+            {monthGroups.map((month) => (
+              <div key={`${month.name}-${month.year}`} className="flex flex-col items-center">
+                {/* Month's columns */}
+                <div className="flex gap-[3.5px]">
+                  {month.weeks.map((week, wIdx) => (
+                    <div key={wIdx} className="flex flex-col gap-[3.5px]">
+                      {week.map((slot, dIdx) => {
+                        if (!slot) {
+                          // Transparent placeholder to align days of week
+                          return <div key={dIdx} className="h-[9.5px] w-[9.5px] opacity-0 pointer-events-none" />;
+                        }
 
-                  return (
-                    <div
-                      key={dIdx}
-                      className={`h-[9.5px] w-[9.5px] rounded-[2px] transition-colors ${bg} hover:ring-1 hover:ring-white/40`}
-                      title={`Level ${level}`}
-                    />
-                  );
-                })}
+                        // Determine intensity color matching real LeetCode UI
+                        let bgClass = 'bg-[#2a2b30] dark:bg-[#2a2b30] light:bg-slate-200';
+                        if (slot.count >= 9) {
+                          bgClass = 'bg-[#39d353] shadow-[0_0_6px_rgba(57,211,83,0.7)]';
+                        } else if (slot.count >= 5) {
+                          bgClass = 'bg-[#26a641]';
+                        } else if (slot.count >= 3) {
+                          bgClass = 'bg-[#006d32]';
+                        } else if (slot.count > 0) {
+                          bgClass = 'bg-[#0e4429]';
+                        }
+
+                        return (
+                          <div
+                            key={dIdx}
+                            className={`h-[9.5px] w-[9.5px] rounded-[2px] transition-all cursor-pointer ${bgClass} hover:ring-1 hover:ring-white/60 dark:hover:ring-white/60 light:hover:ring-slate-900/40`}
+                            title={`${slot.count} submissions on ${slot.dateStr}`}
+                          />
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Month Name directly centered under this month's columns */}
+                <span className="mt-2.5 font-mono text-[11px] text-white/40 dark:text-white/40 light:text-slate-400">
+                  {month.name}
+                </span>
               </div>
-            ))}
-          </div>
-
-          {/* Month labels under calendar */}
-          <div className="mt-3 flex justify-between font-mono text-[11px] text-white/40 px-1 min-w-[560px]">
-            {months.map((m) => (
-              <span key={m}>{m}</span>
             ))}
           </div>
         </div>
