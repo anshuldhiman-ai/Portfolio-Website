@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Github, Code, Trophy, ExternalLink, Loader2, RefreshCw, Star } from 'lucide-react';
+import GlowCard from './GlowCard';
 
 const PLATFORM_CONFIGS = {
   github: {
@@ -109,7 +110,7 @@ export default function CodingStats() {
   };
 
   return (
-    <section id="coding-stats" className="py-20 px-6">
+    <section id="coding-stats" className="py-20 px-6 scroll-mt-20">
       <div className="max-w-5xl mx-auto" ref={sectionRef}>
         {/* Section label */}
         <motion.div
@@ -192,16 +193,12 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
       transition={{ duration: 0.5, delay }}
       className="group relative h-full"
     >
-      {/* Glow effect */}
-      <div
-        className="absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none"
-        style={{ background: `radial-gradient(circle at center, ${config.color}20, transparent 70%)` }}
-      />
-
-      {/* Card */}
-      <div
-        className="relative flex h-full flex-col justify-between rounded-2xl overflow-hidden border border-white/[0.06] bg-white/[0.02] p-6 transition-all duration-300 group-hover:border-white/[0.12] group-hover:bg-white/[0.03]"
-        style={{ boxShadow: '0 4px 20px -10px rgba(0,0,0,0.5)' }}
+      <GlowCard
+        glow={config.color}
+        enableTilt={true}
+        tiltMaxAngle={7}
+        className="flex h-full flex-col justify-between p-6 cursor-pointer"
+        onClick={() => onOpen(url)}
       >
         <div>
           {/* Header */}
@@ -216,8 +213,11 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
               <span className="text-lg font-semibold text-white/90">{config.name}</span>
             </div>
             <button
-              onClick={() => onOpen(url)}
-              className="p-2 rounded-lg text-white/55 hover:text-white hover:bg-white/[0.05] transition-all opacity-0 group-hover:opacity-100"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpen(url);
+              }}
+              className="p-2 rounded-lg text-white/55 hover:text-white hover:bg-white/[0.08] transition-all"
               aria-label={`Visit ${config.name}`}
             >
               <ExternalLink className="w-4 h-4" />
@@ -233,7 +233,10 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
             <div className="text-center py-4 space-y-3">
               <p className="text-white/40 text-sm">Couldn't load stats</p>
               <button
-                onClick={onRetry}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRetry();
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-sm text-white/60 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:ring-2 focus-visible:ring-white/20"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -253,7 +256,7 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
                     >
                       {typeof value === 'number' ? value.toLocaleString() : value}
                     </div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/45 mt-1">
+                    <div className="text-[10px] uppercase tracking-wider text-white/45 mt-1 font-tech">
                       {stat.label}
                     </div>
                   </div>
@@ -264,22 +267,13 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
         </div>
 
         {/* Footer */}
-        <div className="mt-4 pt-4 border-t border-white/[0.04]">
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-white/50 hover:text-white/75 transition-colors flex items-center gap-1.5"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpen(url);
-            }}
-          >
-            <span className="truncate max-w-[180px]">{url.replace('https://', '')}</span>
-            <ExternalLink className="w-3 h-3 shrink-0" />
-          </a>
+        <div className="mt-4 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+          <span className="text-xs text-white/50 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 truncate max-w-[200px]">
+            {url.replace('https://', '')}
+          </span>
+          <ExternalLink className="w-3.5 h-3.5 text-white/40 group-hover:text-cyan-300 transition-colors shrink-0" />
         </div>
-      </div>
+      </GlowCard>
     </motion.div>
   );
 }

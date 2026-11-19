@@ -90,7 +90,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 px-6">
+    <section id="contact" className="py-32 px-6 scroll-mt-20">
       <div className="max-w-2xl mx-auto" ref={sectionRef}>
         {/* Section label */}
         <motion.div

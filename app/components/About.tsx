@@ -84,7 +84,7 @@ export default function About() {
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
 
   return (
-    <section id="about" className="px-6 py-32">
+    <section id="about" className="px-6 py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl" ref={sectionRef}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

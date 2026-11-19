@@ -392,6 +392,20 @@ export default function Terminal({ onCommand, onMinimize, originX = typeof windo
                 </div>
               )}
             </div>
+
+            {/* Quick Action Chips Footer */}
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] bg-[#18181b]/80 px-4 py-2 backdrop-blur-md">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 mr-1">Quick:</span>
+              {['whoami', 'neofetch', 'projects', 'skills', 'clear'].map((cmd) => (
+                <button
+                  key={cmd}
+                  onClick={() => handleCommand(cmd)}
+                  className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-200 transition-all active:scale-95"
+                >
+                  {cmd}
+                </button>
+              ))}
+            </div>
             
             {/* Edge border glow effect on hover */}
             <div className="absolute inset-0 rounded-2xl border border-white/0 group-hover:border-white/[0.04] pointer-events-none transition-colors duration-500" />

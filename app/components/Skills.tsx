@@ -19,7 +19,7 @@ export default function Skills() {
   const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
 
   return (
-    <section id="skills" className="px-6 py-32">
+    <section id="skills" className="px-6 py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl" ref={sectionRef}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

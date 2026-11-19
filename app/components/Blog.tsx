@@ -22,7 +22,7 @@ export default function Blog() {
   }, [activePost]);
 
   return (
-    <section id="blog" className="px-6 py-32">
+    <section id="blog" className="px-6 py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl" ref={sectionRef}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -14,6 +14,7 @@ import Blog from './components/Blog';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import CodingStats from './components/CodingStats';
+import NeuralBackground from './components/NeuralBackground';
 
 const Terminal = dynamic(() => import('./components/Terminal'), { ssr: false });
 
@@ -137,6 +138,7 @@ export default function Home() {
       <main
          className={isBooting && !hasVisited ? 'opacity-0' : 'opacity-100 transition-opacity duration-700'}
       >
+        <NeuralBackground />
         <div className="fixed inset-0 -z-10 pointer-events-none">
           <div className="absolute inset-0 bg-[#0a0a0f]" />
           <div className="absolute top-0 left-1/3 h-[520px] w-[520px] rounded-full bg-purple-900/[0.03] blur-[130px]" />

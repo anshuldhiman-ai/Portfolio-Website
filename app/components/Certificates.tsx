@@ -46,7 +46,7 @@ export default function Certificates() {
   const activeCert = activeIndex !== null ? certificates[activeIndex] : null;
 
   return (
-    <section id="certificates" className="px-6 py-28" ref={sectionRef}>
+    <section id="certificates" className="px-6 py-28 scroll-mt-20" ref={sectionRef}>
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
