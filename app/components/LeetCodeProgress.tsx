@@ -177,20 +177,6 @@ export default function LeetCodeProgress() {
     return buildLeetCodeMonthGroups(stats.submissionCalendar);
   }, [stats.submissionCalendar]);
 
-  // SVG Gauge calculations (260 degree arc)
-  const radius = 64;
-  const strokeWidth = 8;
-  const circumference = 2 * Math.PI * radius;
-  const arcTotalAngle = 260;
-  const arcLength = circumference * (arcTotalAngle / 360);
-
-  const total = stats.totalQuestions || 4115;
-  const easyRatio = (stats.easySolved / total) * (arcTotalAngle / 360);
-  const medRatio = (stats.mediumSolved / total) * (arcTotalAngle / 360);
-
-  const easyStroke = Math.max(circumference * easyRatio, 6);
-  const medStroke = Math.max(circumference * medRatio, 4);
-
   return (
     <div className="w-full max-w-3xl mx-auto my-8">
       {/* Section Subheading matching image: "06 — LEETCODE PROGRESS" */}
@@ -211,97 +197,116 @@ export default function LeetCodeProgress() {
       </div>
 
       {/* TOP CARD: Solved Gauge & Breakdown Badges */}
-      <div className="rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1a1b1e] dark:bg-[#1a1b1e] light:bg-white p-6 sm:p-7 shadow-2xl backdrop-blur-xl transition-colors duration-400">
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+      <div className="rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1c1d21] dark:bg-[#1c1d21] light:bg-white p-6 sm:p-7 shadow-2xl backdrop-blur-xl transition-colors duration-400">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14">
           {/* Circular Segmented Progress Arc */}
           <div className="flex flex-col items-center justify-center">
             <div className="relative flex items-center justify-center h-48 w-48">
-              <svg className="h-full w-full -rotate-[130deg]" viewBox="0 0 160 160">
-                {/* Background Track */}
-                <circle
-                  cx="80"
-                  cy="80"
-                  r={radius}
+              <svg className="h-full w-full" viewBox="0 0 160 160">
+                {/* Background Full Track (from bottom-left to bottom-right) */}
+                <path
+                  d="M 34.1 112.1 A 56 56 0 1 1 125.9 112.1"
                   fill="none"
                   stroke="rgba(255, 255, 255, 0.08)"
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={`${arcLength} ${circumference}`}
+                  strokeWidth="5"
                   strokeLinecap="round"
                 />
 
-                {/* Easy Solved Track (Green) */}
-                <circle
-                  cx="80"
-                  cy="80"
-                  r={radius}
+                {/* Segment 1: Attempting (Cyan) */}
+                <path
+                  d="M 34.1 112.1 A 56 56 0 0 1 25.9 65.5"
                   fill="none"
-                  stroke="#10b981"
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={`${easyStroke} ${circumference}`}
+                  stroke="#00b8a3"
+                  strokeWidth="5"
                   strokeLinecap="round"
                 />
 
-                {/* Medium Solved Track (Amber) */}
-                {medStroke > 0 && (
-                  <circle
-                    cx="80"
-                    cy="80"
-                    r={radius}
-                    fill="none"
-                    stroke="#f59e0b"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={`${medStroke} ${circumference}`}
-                    strokeDashoffset={-easyStroke}
-                    strokeLinecap="round"
-                  />
-                )}
+                {/* Segment 2: Easy Solved (Amber/Yellow gradient track across top) */}
+                <path
+                  d="M 25.9 65.5 A 56 56 0 0 1 134.1 65.5"
+                  fill="none"
+                  stroke="#eab308"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+
+                {/* Segment 3: Medium Solved (Red-Orange track down right) */}
+                <path
+                  d="M 134.1 65.5 A 56 56 0 0 1 125.9 112.1"
+                  fill="none"
+                  stroke="#ef4444"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+
+                {/* Perimeter Dots matching screenshot */}
+                {/* Cyan dot (bottom-left) */}
+                <circle cx="34.1" cy="112.1" r="3.5" fill="#00b8a3" />
+
+                {/* Yellow dot (mid-left) */}
+                <circle cx="25.9" cy="65.5" r="3.5" fill="#eab308" />
+
+                {/* Red/Orange dot (mid-right) */}
+                <circle cx="134.1" cy="65.5" r="3.5" fill="#ef4444" />
+
+                {/* Dim dot (bottom-right) */}
+                <circle cx="125.9" cy="112.1" r="2.8" fill="rgba(255, 255, 255, 0.25)" />
               </svg>
 
               {/* Inner Stats Text */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <div className="font-mono text-3xl font-extrabold text-white dark:text-white light:text-slate-900 tracking-tight">
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center -translate-y-1">
+                <div className="font-mono text-[34px] leading-none font-bold text-white dark:text-white light:text-slate-900 tracking-tight">
                   {stats.totalSolved}
                   <span className="text-base font-normal text-white/40 dark:text-white/40 light:text-slate-400">
                     /{stats.totalQuestions}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-1 font-mono text-xs font-semibold text-emerald-400">
+                <div className="mt-1.5 flex items-center gap-1 font-sans text-xs font-medium text-emerald-400">
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   <span>Solved</span>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Attempting indicator */}
-            <div className="mt-2 flex items-center gap-2 font-mono text-xs text-white/60 dark:text-white/60 light:text-slate-500">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" />
+            {/* Bottom Attempting indicator matching screenshot */}
+            <div className="mt-2 flex items-center gap-2 font-mono text-xs text-white/70 dark:text-white/70 light:text-slate-600">
+              <span className="h-2 w-2 rounded-full bg-[#00b8a3]" />
               <span>{stats.attempting} Attempting</span>
             </div>
           </div>
 
-          {/* Right Difficulty Breakdown Pills */}
-          <div className="space-y-3">
+          {/* Right Difficulty Breakdown Pills matching screenshot */}
+          <div className="flex flex-col gap-3 w-full max-w-[200px]">
             {/* Easy */}
-            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-emerald-500/30">
-              <div className="font-mono text-xs font-medium text-emerald-400">Easy</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
-                {stats.easySolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.easyTotal}</span>
+            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#00b8a3]/40">
+              <div className="font-mono text-xs font-semibold text-[#00b8a3]">Easy</div>
+              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
+                {stats.easySolved}
+                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
+                  /{stats.easyTotal}
+                </span>
               </div>
             </div>
 
             {/* Medium */}
-            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-amber-500/30">
-              <div className="font-mono text-xs font-medium text-amber-400">Med.</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
-                {stats.mediumSolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.mediumTotal}</span>
+            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#ffc01e]/40">
+              <div className="font-mono text-xs font-semibold text-[#ffc01e]">Med.</div>
+              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
+                {stats.mediumSolved}
+                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
+                  /{stats.mediumTotal}
+                </span>
               </div>
             </div>
 
             {/* Hard */}
-            <div className="rounded-xl border border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 bg-[#232428] dark:bg-[#232428] light:bg-slate-50 px-4 py-3 text-center transition-all hover:border-rose-500/30">
-              <div className="font-mono text-xs font-medium text-rose-400">Hard</div>
-              <div className="mt-0.5 font-mono text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
-                {stats.hardSolved} <span className="text-white/40 dark:text-white/40 light:text-slate-400">/ {stats.hardTotal}</span>
+            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#ef4743]/40">
+              <div className="font-mono text-xs font-semibold text-[#ef4743]">Hard</div>
+              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
+                {stats.hardSolved}
+                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
+                  /{stats.hardTotal}
+                </span>
               </div>
             </div>
           </div>
