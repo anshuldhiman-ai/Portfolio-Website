@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Github, Code, Trophy, ExternalLink, Loader2, RefreshCw, Star } from 'lucide-react';
 import GlowCard from './GlowCard';
+import LeetCodeProgress from './LeetCodeProgress';
 
 const PLATFORM_CONFIGS = {
   github: {
@@ -133,8 +134,11 @@ export default function CodingStats() {
           <span className="font-handlee text-cyan-400">stats</span>
         </motion.h2>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Dedicated LeetCode Progress & Submissions Heatmap Dashboard */}
+        <LeetCodeProgress />
+
+        {/* GitHub & HackerRank Platform Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-6">
           {/* GitHub Card */}
           <PlatformCard
             config={PLATFORM_CONFIGS.github}
@@ -146,24 +150,13 @@ export default function CodingStats() {
             onRetry={() => handleRetry('github')}
           />
 
-          {/* LeetCode Card */}
-          <PlatformCard
-            config={PLATFORM_CONFIGS.leetcode}
-            stats={stats.leetcode}
-            url="https://leetcode.com/anshul_ai"
-            isInView={isInView}
-            delay={0.1}
-            onOpen={handleOpen}
-            onRetry={() => handleRetry('leetcode')}
-          />
-
           {/* HackerRank Card */}
           <PlatformCard
             config={PLATFORM_CONFIGS.hackerrank}
             stats={stats.hackerrank}
             url="https://www.hackerrank.com/anshul_dhiman_ml"
             isInView={isInView}
-            delay={0.2}
+            delay={0.1}
             onOpen={handleOpen}
             onRetry={() => handleRetry('hackerrank')}
           />

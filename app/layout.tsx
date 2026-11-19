@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ThemeProvider } from './context/ThemeContext'
 import './globals.css'
 import { siteUrl } from './data/site'
 
@@ -103,7 +104,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   )
 }

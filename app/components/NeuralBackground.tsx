@@ -90,6 +90,9 @@ export default function NeuralBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
+      const isLight = document.documentElement.classList.contains('light');
+      const baseAlphaScale = isLight ? 0.35 : 1;
+
       // Update and draw particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -117,8 +120,8 @@ export default function NeuralBackground() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.shadowBlur = 10;
+        ctx.globalAlpha = p.alpha * baseAlphaScale;
+        ctx.shadowBlur = isLight ? 0 : 10;
         ctx.shadowColor = p.color;
         ctx.fill();
         ctx.shadowBlur = 0;
@@ -129,7 +132,7 @@ export default function NeuralBackground() {
           const distNodes = Math.hypot(p.x - p2.x, p.y - p2.y);
 
           if (distNodes < maxDistance) {
-            const lineAlpha = (1 - distNodes / maxDistance) * 0.16;
+            const lineAlpha = (1 - distNodes / maxDistance) * (isLight ? 0.08 : 0.16);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);

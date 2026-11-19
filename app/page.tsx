@@ -140,7 +140,7 @@ export default function Home() {
       >
         <NeuralBackground />
         <div className="fixed inset-0 -z-10 pointer-events-none">
-          <div className="absolute inset-0 bg-[#0a0a0f]" />
+          <div className="absolute inset-0 bg-[var(--bg-main)] transition-colors duration-500" />
           <div className="absolute top-0 left-1/3 h-[520px] w-[520px] rounded-full bg-purple-900/[0.03] blur-[130px]" />
           <div className="absolute bottom-1/4 right-1/4 h-[480px] w-[480px] rounded-full bg-blue-900/[0.025] blur-[130px]" />
         </div>

@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Github, Linkedin } from 'lucide-react';
+import { Download, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { socials } from '../data/socials';
+import { useTheme } from '../context/ThemeContext';
 
 const navItems = [
   { id: 'about', label: 'About' },
@@ -21,6 +22,7 @@ const profileLinks = [
 ];
 
 export default function Navigation() {
+  const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('home');
   const [progress, setProgress] = useState(0);
   const [compact, setCompact] = useState(false);
@@ -147,7 +149,7 @@ export default function Navigation() {
           })}
         </div>
 
-        {/* Profile & Resume Links */}
+        {/* Profile, Resume & Theme Toggle Links */}
         <div className="flex items-center gap-1 sm:gap-2">
           {profileLinks.map((link) => (
             <a
@@ -164,6 +166,20 @@ export default function Navigation() {
               <span className="hidden sm:inline">{link.label}</span>
             </a>
           ))}
+
+          {/* Theme Mode Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/75 hover:border-cyan-400/40 hover:text-cyan-300 transition-all active:scale-90"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-300 transition-transform hover:rotate-45" />
+            ) : (
+              <Moon className="h-4 w-4 text-cyan-400 transition-transform -rotate-12" />
+            )}
+          </button>
         </div>
       </nav>
     </header>
