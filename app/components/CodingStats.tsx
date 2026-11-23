@@ -120,7 +120,7 @@ export default function CodingStats() {
           transition={{ duration: 0.5 }}
           className="mb-4 text-center"
         >
-          <span className="text-sm tracking-widest uppercase text-white/45">Learning Track</span>
+          <span className="text-sm tracking-widest uppercase" style={{ color: 'var(--section-label)' }}>Learning Track</span>
         </motion.div>
 
         {/* Heading */}
@@ -130,12 +130,49 @@ export default function CodingStats() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-3xl sm:text-4xl font-semibold tracking-tight mb-10 text-center"
         >
-          <span className="text-white">Practice </span>
+          <span style={{ color: 'var(--text-main)' }}>Practice </span>
           <span className="font-handlee text-cyan-400">stats</span>
         </motion.h2>
 
         {/* Dedicated LeetCode Progress & Submissions Heatmap Dashboard */}
         <LeetCodeProgress />
+
+        {/* 07 — 3D Contribution Graph */}
+        <div className="w-full max-w-3xl mx-auto my-10">
+          <div className="mb-5 flex items-center justify-between">
+            <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-3" style={{ color: 'var(--text-main)' }}>
+              <span className="font-mono text-purple-400">07 —</span>
+              <span>3D CONTRIBUTION GRAPH</span>
+            </h3>
+            <a
+              href="https://github.com/anshuldhiman-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono hover:text-cyan-300"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <span>github.com/anshuldhiman-ai</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+          <a
+            href="https://github.com/anshuldhiman-ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block overflow-hidden rounded-2xl border p-3 shadow-2xl backdrop-blur-xl transition-transform duration-300 hover:scale-[1.01]"
+            style={{
+              backgroundColor: 'var(--bg-card-solid)',
+              borderColor: 'var(--border-main)',
+            }}
+          >
+            <img
+              src="/profile-3d-contrib/profile-night-rainbow.svg"
+              alt="3D Contribution Graph"
+              className="w-full h-auto rounded-xl"
+              loading="lazy"
+            />
+          </a>
+        </div>
 
         {/* GitHub & HackerRank Platform Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-6">
@@ -203,14 +240,15 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
               >
                 <Icon className="w-5 h-5" />
               </div>
-              <span className="text-lg font-semibold text-white/90">{config.name}</span>
+              <span className="text-lg font-semibold" style={{ color: 'var(--text-main)' }}>{config.name}</span>
             </div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onOpen(url);
               }}
-              className="p-2 rounded-lg text-white/55 hover:text-white hover:bg-white/[0.08] transition-all"
+              className="p-2 rounded-lg hover:bg-opacity-10 transition-all"
+              style={{ color: 'var(--text-muted)' }}
               aria-label={`Visit ${config.name}`}
             >
               <ExternalLink className="w-4 h-4" />
@@ -224,13 +262,18 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
             </div>
           ) : stats.error ? (
             <div className="text-center py-4 space-y-3">
-              <p className="text-white/40 text-sm">Couldn't load stats</p>
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Couldn&apos;t load stats</p>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   onRetry();
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-sm text-white/60 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:ring-2 focus-visible:ring-white/20"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm transition-colors focus-visible:ring-2 focus-visible:ring-white/20"
+                style={{
+                  backgroundColor: 'var(--btn-bg)',
+                  borderColor: 'var(--btn-border)',
+                  color: 'var(--btn-text)',
+                }}
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Try again
@@ -249,7 +292,7 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
                     >
                       {typeof value === 'number' ? value.toLocaleString() : value}
                     </div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/45 mt-1 font-tech">
+                    <div className="text-[10px] uppercase tracking-wider mt-1 font-tech" style={{ color: 'var(--text-muted)' }}>
                       {stat.label}
                     </div>
                   </div>
@@ -260,11 +303,11 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
         </div>
 
         {/* Footer */}
-        <div className="mt-4 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-          <span className="text-xs text-white/50 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 truncate max-w-[200px]">
+        <div className="mt-4 pt-4 border-t flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
+          <span className="text-xs group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 truncate max-w-[200px]" style={{ color: 'var(--text-muted)' }}>
             {url.replace('https://', '')}
           </span>
-          <ExternalLink className="w-3.5 h-3.5 text-white/40 group-hover:text-cyan-300 transition-colors shrink-0" />
+          <ExternalLink className="w-3.5 h-3.5 group-hover:text-cyan-300 transition-colors shrink-0" style={{ color: 'var(--text-muted)' }} />
         </div>
       </GlowCard>
     </motion.div>
