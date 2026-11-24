@@ -83,14 +83,43 @@ const jsonLd = {
   ],
 }
 
+// Blocking inline script to prevent flash-of-wrong-theme (FOWT)
+// Runs before React hydrates, reads localStorage, and sets the class immediately
+const themeScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('portfolio_theme');
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    } else if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (prefersLight) {
+        document.documentElement.classList.add('light');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    document.documentElement.setAttribute('data-theme', 
+      document.documentElement.classList.contains('light') ? 'light' : 'dark'
+    );
+  } catch(e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth dark">
       <head>
+        {/* Blocking theme initialization — prevents flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <script
@@ -100,7 +129,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Archivo+Narrow:wght@400;500;600;700&family=Gruppo&family=Handlee&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Archivo+Narrow:wght@400;500;600;700&family=Gruppo&family=Handlee&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -110,4 +139,3 @@ export default function RootLayout({
     </html>
   )
 }
-

@@ -35,7 +35,6 @@ export default function Navigation() {
       setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
       setCompact(window.scrollY > 20);
 
-      // If user recently clicked a nav item, don't let in-flight scroll overwrite the active tab
       if (isNavigatingRef.current) return;
 
       if (window.scrollY < 140) {
@@ -43,14 +42,11 @@ export default function Navigation() {
         return;
       }
 
-      // Check sections from bottom to top
       const sections = ['contact', 'coding-stats', 'certificates', 'blog', 'tools', 'skills', 'projects', 'about'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (!el) continue;
-
         const rect = el.getBoundingClientRect();
-        // Section is in active reading view
         if (rect.top <= 190 && rect.bottom >= 120) {
           setActiveSection(section === 'tools' ? 'skills' : section);
           return;
@@ -67,7 +63,6 @@ export default function Navigation() {
   }, []);
 
   const scrollTo = (id: string) => {
-    // Instant UI feedback for immediate responsiveness
     setActiveSection(id === 'tools' ? 'skills' : id);
     isNavigatingRef.current = true;
 
@@ -99,27 +94,34 @@ export default function Navigation() {
   return (
     <header className="fixed inset-x-0 top-0 z-40">
       {/* Scroll progress bar */}
-      <div className="h-[2px] bg-white/[0.04]">
+      <div className="h-[2px]" style={{ backgroundColor: 'var(--progress-track)' }}>
         <div
-          className="h-full bg-gradient-to-r from-purple-400 via-cyan-300 to-emerald-300 shadow-lg shadow-purple-500/30 transition-all duration-150 ease-out"
-          style={{ width: `${progress}%` }}
+          className="h-full bg-gradient-to-r from-purple-400 via-cyan-300 to-emerald-300 shadow-lg shadow-purple-500/30"
+          style={{ width: `${progress}%`, transition: 'width 150ms ease-out' }}
         />
       </div>
 
       <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-3.5 py-2 backdrop-blur-3xl transition-all duration-300 ${
-          compact
-            ? 'mt-2.5 w-[calc(100%-24px)] border-white/15 bg-[#0e0e14]/90 shadow-2xl shadow-black/40 sm:w-[calc(100%-40px)]'
-            : 'mt-4 w-[calc(100%-24px)] border-white/10 bg-[#0e0e14]/60 shadow-lg shadow-black/20 sm:w-[calc(100%-40px)]'
-        }`}
+        className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border backdrop-blur-3xl"
+        style={{
+          marginTop: compact ? '10px' : '16px',
+          width: 'calc(100% - 24px)',
+          maxWidth: '72rem',
+          padding: '8px 14px',
+          backgroundColor: compact ? 'var(--bg-nav-compact)' : 'var(--bg-nav)',
+          borderColor: compact ? 'var(--border-nav-compact)' : 'var(--border-nav)',
+          boxShadow: 'var(--shadow-nav)',
+          transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
       >
         {/* Brand Monogram Button */}
         <button
           onClick={() => scrollTo('home')}
-          className="group relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-purple-400/40 bg-gradient-to-br from-purple-600/30 via-cyan-500/20 to-emerald-500/30 text-sm font-semibold text-white shadow-md transition-all hover:scale-105 hover:border-cyan-300 focus-visible:ring-2 focus-visible:ring-purple-300"
+          className="group relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-purple-400/40 bg-gradient-to-br from-purple-600/30 via-cyan-500/20 to-emerald-500/30 text-sm font-semibold shadow-md hover:scale-105 hover:border-cyan-300 focus-visible:ring-2 focus-visible:ring-purple-300"
+          style={{ color: 'var(--text-main)' }}
           aria-label="Scroll to top"
         >
-          <span className="font-tech text-xs font-bold tracking-wider text-purple-200 group-hover:text-cyan-200 transition-colors">
+          <span className="font-tech text-xs font-bold tracking-wider text-purple-200 group-hover:text-cyan-200">
             AD
           </span>
         </button>
@@ -132,9 +134,17 @@ export default function Navigation() {
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
-                className={`relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-white/60 hover:text-white/90'
-                }`}
+                className="relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-medium"
+                style={{
+                  color: isActive ? 'var(--nav-text-active)' : 'var(--nav-text)',
+                  transition: 'color 200ms ease',
+                }}
+                onMouseEnter={(e) => {
+                  if (!isActive) e.currentTarget.style.color = 'var(--nav-text-hover)';
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive) e.currentTarget.style.color = 'var(--nav-text)';
+                }}
               >
                 <span className="relative z-10">{item.label}</span>
                 {isActive && (
@@ -158,7 +168,22 @@ export default function Navigation() {
               target={link.download ? undefined : '_blank'}
               rel={link.download ? undefined : 'noopener noreferrer'}
               download={link.download}
-              className="flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-white/70 hover:border-white/25 hover:bg-white/[0.08] hover:text-white backdrop-blur-xl transition-all"
+              className="flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium backdrop-blur-xl"
+              style={{
+                borderColor: 'var(--btn-border)',
+                backgroundColor: 'var(--btn-bg)',
+                color: 'var(--btn-text)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--btn-border-hover)';
+                e.currentTarget.style.backgroundColor = 'var(--btn-bg-hover)';
+                e.currentTarget.style.color = 'var(--btn-text-hover)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--btn-border)';
+                e.currentTarget.style.backgroundColor = 'var(--btn-bg)';
+                e.currentTarget.style.color = 'var(--btn-text)';
+              }}
               aria-label={link.label}
               title={link.label}
             >
@@ -170,14 +195,19 @@ export default function Navigation() {
           {/* Theme Mode Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/75 hover:border-cyan-400/40 hover:text-cyan-300 transition-all active:scale-90"
+            className="flex h-8 w-8 items-center justify-center rounded-full border hover:border-cyan-400/40 active:scale-90"
+            style={{
+              borderColor: 'var(--btn-border)',
+              backgroundColor: 'var(--btn-bg)',
+              color: 'var(--btn-text)',
+            }}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-300 transition-transform hover:rotate-45" />
+              <Sun className="h-4 w-4 text-amber-300 hover:rotate-45" />
             ) : (
-              <Moon className="h-4 w-4 text-cyan-400 transition-transform -rotate-12" />
+              <Moon className="h-4 w-4 text-indigo-500 -rotate-12" />
             )}
           </button>
         </div>

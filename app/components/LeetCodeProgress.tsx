@@ -69,7 +69,6 @@ interface MonthGroup {
   weeks: (DayCell | null)[][];
 }
 
-// Builds the exact 12-month contribution groups as rendered on LeetCode profiles
 function buildLeetCodeMonthGroups(calendarData: Record<string, number> | string | null): MonthGroup[] {
   let parsedCal: Record<string, number> = FALLBACK_CALENDAR;
   if (calendarData) {
@@ -87,10 +86,9 @@ function buildLeetCodeMonthGroups(calendarData: Record<string, number> | string 
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const months: MonthGroup[] = [];
 
-  // Match real LeetCode profile timeline (Dec through Nov 2026)
   const referenceDate = new Date('2026-11-19T23:59:59Z');
   const refYear = referenceDate.getUTCFullYear();
-  const refMonth = referenceDate.getUTCMonth(); // 10 = Nov
+  const refMonth = referenceDate.getUTCMonth();
 
   for (let offset = 11; offset >= 0; offset--) {
     let year = refYear;
@@ -107,11 +105,9 @@ function buildLeetCodeMonthGroups(calendarData: Record<string, number> | string 
 
     for (let day = 1; day <= daysInMonth; day++) {
       const d = new Date(Date.UTC(year, month, day));
-      if (d.getTime() > referenceDate.getTime()) {
-        continue;
-      }
+      if (d.getTime() > referenceDate.getTime()) continue;
 
-      const dayOfWeek = d.getUTCDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const dayOfWeek = d.getUTCDay();
       const ts = Math.floor(d.getTime() / 1000).toString();
       const count = parsedCal[ts] || 0;
 
@@ -132,12 +128,7 @@ function buildLeetCodeMonthGroups(calendarData: Record<string, number> | string 
       weeks.push(currentWeek);
     }
 
-    months.push({
-      name,
-      year,
-      month,
-      weeks,
-    });
+    months.push({ name, year, month, weeks });
   }
 
   return months;
@@ -168,9 +159,7 @@ export default function LeetCodeProgress() {
           });
         }
       })
-      .catch(() => {
-        // Fallback already preloaded
-      });
+      .catch(() => {});
   }, []);
 
   const monthGroups = useMemo(() => {
@@ -179,9 +168,9 @@ export default function LeetCodeProgress() {
 
   return (
     <div className="w-full max-w-3xl mx-auto my-8">
-      {/* Section Subheading matching image: "06 — LEETCODE PROGRESS" */}
+      {/* Section Subheading */}
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)] flex items-center gap-3">
+        <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-3" style={{ color: 'var(--text-main)' }}>
           <span className="font-mono text-cyan-400">06 —</span>
           <span>LEETCODE PROGRESS</span>
         </h3>
@@ -189,7 +178,8 @@ export default function LeetCodeProgress() {
           href="https://leetcode.com/anshul_ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-cyan-300 font-mono transition-colors dark:text-white/50 light:text-slate-600"
+          className="inline-flex items-center gap-1.5 text-xs font-mono hover:text-cyan-300"
+          style={{ color: 'var(--text-muted)' }}
         >
           <span>leetcode.com/anshul_ai</span>
           <ExternalLink className="h-3 w-3" />
@@ -197,22 +187,25 @@ export default function LeetCodeProgress() {
       </div>
 
       {/* TOP CARD: Solved Gauge & Breakdown Badges */}
-      <div className="rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1c1d21] dark:bg-[#1c1d21] light:bg-white p-6 sm:p-7 shadow-2xl backdrop-blur-xl transition-colors duration-400">
+      <div
+        className="rounded-2xl border p-6 sm:p-7 shadow-2xl backdrop-blur-xl"
+        style={{
+          backgroundColor: 'var(--bg-card-solid)',
+          borderColor: 'var(--border-main)',
+        }}
+      >
         <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14">
           {/* Circular Segmented Progress Arc */}
           <div className="flex flex-col items-center justify-center">
             <div className="relative flex items-center justify-center h-48 w-48">
               <svg className="h-full w-full" viewBox="0 0 160 160">
-                {/* Background Full Track (from bottom-left to bottom-right) */}
                 <path
                   d="M 34.1 112.1 A 56 56 0 1 1 125.9 112.1"
                   fill="none"
-                  stroke="rgba(255, 255, 255, 0.08)"
+                  stroke="var(--gauge-track)"
                   strokeWidth="5"
                   strokeLinecap="round"
                 />
-
-                {/* Segment 1: Attempting (Cyan) */}
                 <path
                   d="M 34.1 112.1 A 56 56 0 0 1 25.9 65.5"
                   fill="none"
@@ -220,8 +213,6 @@ export default function LeetCodeProgress() {
                   strokeWidth="5"
                   strokeLinecap="round"
                 />
-
-                {/* Segment 2: Easy Solved (Amber/Yellow gradient track across top) */}
                 <path
                   d="M 25.9 65.5 A 56 56 0 0 1 134.1 65.5"
                   fill="none"
@@ -229,8 +220,6 @@ export default function LeetCodeProgress() {
                   strokeWidth="5"
                   strokeLinecap="round"
                 />
-
-                {/* Segment 3: Medium Solved (Red-Orange track down right) */}
                 <path
                   d="M 134.1 65.5 A 56 56 0 0 1 125.9 112.1"
                   fill="none"
@@ -238,26 +227,17 @@ export default function LeetCodeProgress() {
                   strokeWidth="5"
                   strokeLinecap="round"
                 />
-
-                {/* Perimeter Dots matching screenshot */}
-                {/* Cyan dot (bottom-left) */}
                 <circle cx="34.1" cy="112.1" r="3.5" fill="#00b8a3" />
-
-                {/* Yellow dot (mid-left) */}
                 <circle cx="25.9" cy="65.5" r="3.5" fill="#eab308" />
-
-                {/* Red/Orange dot (mid-right) */}
                 <circle cx="134.1" cy="65.5" r="3.5" fill="#ef4444" />
-
-                {/* Dim dot (bottom-right) */}
-                <circle cx="125.9" cy="112.1" r="2.8" fill="rgba(255, 255, 255, 0.25)" />
+                <circle cx="125.9" cy="112.1" r="2.8" fill="var(--gauge-dim-dot)" />
               </svg>
 
               {/* Inner Stats Text */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center -translate-y-1">
-                <div className="font-mono text-[34px] leading-none font-bold text-white dark:text-white light:text-slate-900 tracking-tight">
+                <div className="font-mono text-[34px] leading-none font-bold tracking-tight" style={{ color: 'var(--text-main)' }}>
                   {stats.totalSolved}
-                  <span className="text-base font-normal text-white/40 dark:text-white/40 light:text-slate-400">
+                  <span className="text-base font-normal" style={{ color: 'var(--text-muted)' }}>
                     /{stats.totalQuestions}
                   </span>
                 </div>
@@ -268,104 +248,92 @@ export default function LeetCodeProgress() {
               </div>
             </div>
 
-            {/* Bottom Attempting indicator matching screenshot */}
-            <div className="mt-2 flex items-center gap-2 font-mono text-xs text-white/70 dark:text-white/70 light:text-slate-600">
+            <div className="mt-2 flex items-center gap-2 font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
               <span className="h-2 w-2 rounded-full bg-[#00b8a3]" />
               <span>{stats.attempting} Attempting</span>
             </div>
           </div>
 
-          {/* Right Difficulty Breakdown Pills matching screenshot */}
+          {/* Right Difficulty Breakdown Pills */}
           <div className="flex flex-col gap-3 w-full max-w-[200px]">
-            {/* Easy */}
-            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#00b8a3]/40">
-              <div className="font-mono text-xs font-semibold text-[#00b8a3]">Easy</div>
-              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
-                {stats.easySolved}
-                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
-                  /{stats.easyTotal}
-                </span>
+            {[
+              { label: 'Easy', color: '#00b8a3', solved: stats.easySolved, total: stats.easyTotal },
+              { label: 'Med.', color: '#ffc01e', solved: stats.mediumSolved, total: stats.mediumTotal },
+              { label: 'Hard', color: '#ef4743', solved: stats.hardSolved, total: stats.hardTotal },
+            ].map((diff) => (
+              <div
+                key={diff.label}
+                className="rounded-xl border px-6 py-2.5 text-center hover:border-opacity-40"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  backgroundColor: 'var(--bg-card-inner)',
+                }}
+              >
+                <div className="font-mono text-xs font-semibold" style={{ color: diff.color }}>{diff.label}</div>
+                <div className="mt-0.5 font-mono text-sm font-bold" style={{ color: 'var(--text-main)' }}>
+                  {diff.solved}
+                  <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>
+                    /{diff.total}
+                  </span>
+                </div>
               </div>
-            </div>
-
-            {/* Medium */}
-            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#ffc01e]/40">
-              <div className="font-mono text-xs font-semibold text-[#ffc01e]">Med.</div>
-              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
-                {stats.mediumSolved}
-                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
-                  /{stats.mediumTotal}
-                </span>
-              </div>
-            </div>
-
-            {/* Hard */}
-            <div className="rounded-xl border border-white/[0.04] dark:border-white/[0.04] light:border-slate-200 bg-[#25262a] dark:bg-[#25262a] light:bg-slate-100/80 px-6 py-2.5 text-center transition-all hover:border-[#ef4743]/40">
-              <div className="font-mono text-xs font-semibold text-[#ef4743]">Hard</div>
-              <div className="mt-0.5 font-mono text-sm font-bold text-white/95 dark:text-white/95 light:text-slate-900">
-                {stats.hardSolved}
-                <span className="text-xs font-normal text-white/40 dark:text-white/40 light:text-slate-400">
-                  /{stats.hardTotal}
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* BOTTOM CARD: Submissions Heatmap Calendar with EXACT LeetCode Month Groups */}
-      <div className="mt-4 rounded-2xl border border-white/[0.08] dark:border-white/[0.08] light:border-slate-200 bg-[#1a1b1e] dark:bg-[#1a1b1e] light:bg-white p-6 shadow-2xl backdrop-blur-xl transition-colors duration-400">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] dark:border-white/[0.06] light:border-slate-200 pb-3">
-          <div className="font-sans text-sm font-semibold text-white/90 dark:text-white/90 light:text-slate-800">
+      {/* BOTTOM CARD: Submissions Heatmap Calendar */}
+      <div
+        className="mt-4 rounded-2xl border p-6 shadow-2xl backdrop-blur-xl"
+        style={{
+          backgroundColor: 'var(--bg-card-solid)',
+          borderColor: 'var(--border-main)',
+        }}
+      >
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="font-sans text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>
             {stats.totalSubmissions} submissions in the past one year
           </div>
-          <div className="flex items-center gap-4 font-mono text-xs text-white/50 dark:text-white/50 light:text-slate-500">
+          <div className="flex items-center gap-4 font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
             <span>
               Total active days:{' '}
-              <strong className="text-white/80 dark:text-white/80 light:text-slate-800">
+              <strong style={{ color: 'var(--text-secondary)' }}>
                 {stats.totalActiveDays}
               </strong>
             </span>
             <span>
               Max streak:{' '}
-              <strong className="text-white/80 dark:text-white/80 light:text-slate-800">
+              <strong style={{ color: 'var(--text-secondary)' }}>
                 {stats.maxStreak}
               </strong>
             </span>
           </div>
         </div>
 
-        {/* LeetCode Identical Contribution Groups (12 Month Groups with gaps) */}
+        {/* Contribution Groups */}
         <div className="overflow-x-auto pb-2">
           <div className="flex items-start gap-2.5 sm:gap-3 min-w-[620px] justify-between pt-1">
             {monthGroups.map((month) => (
               <div key={`${month.name}-${month.year}`} className="flex flex-col items-center">
-                {/* Month's columns */}
                 <div className="flex gap-[3.5px]">
                   {month.weeks.map((week, wIdx) => (
                     <div key={wIdx} className="flex flex-col gap-[3.5px]">
                       {week.map((slot, dIdx) => {
                         if (!slot) {
-                          // Transparent placeholder to align days of week
                           return <div key={dIdx} className="h-[9.5px] w-[9.5px] opacity-0 pointer-events-none" />;
                         }
 
-                        // Determine intensity color matching real LeetCode UI
-                        let bgClass = 'bg-[#2a2b30] dark:bg-[#2a2b30] light:bg-slate-200';
-                        if (slot.count >= 9) {
-                          bgClass = 'bg-[#39d353] shadow-[0_0_6px_rgba(57,211,83,0.7)]';
-                        } else if (slot.count >= 5) {
-                          bgClass = 'bg-[#26a641]';
-                        } else if (slot.count >= 3) {
-                          bgClass = 'bg-[#006d32]';
-                        } else if (slot.count > 0) {
-                          bgClass = 'bg-[#0e4429]';
-                        }
+                        let bgColor = 'var(--bg-heatmap-empty)';
+                        if (slot.count >= 9) bgColor = '#39d353';
+                        else if (slot.count >= 5) bgColor = '#26a641';
+                        else if (slot.count >= 3) bgColor = '#006d32';
+                        else if (slot.count > 0) bgColor = '#0e4429';
 
                         return (
                           <div
                             key={dIdx}
-                            className={`h-[9.5px] w-[9.5px] rounded-[2px] transition-all cursor-pointer ${bgClass} hover:ring-1 hover:ring-white/60 dark:hover:ring-white/60 light:hover:ring-slate-900/40`}
+                            className="h-[9.5px] w-[9.5px] rounded-[2px] cursor-pointer hover:ring-1 hover:ring-cyan-400/40"
+                            style={{ backgroundColor: bgColor }}
                             title={`${slot.count} submissions on ${slot.dateStr}`}
                           />
                         );
@@ -374,8 +342,7 @@ export default function LeetCodeProgress() {
                   ))}
                 </div>
 
-                {/* Month Name directly centered under this month's columns */}
-                <span className="mt-2.5 font-mono text-[11px] text-white/40 dark:text-white/40 light:text-slate-400">
+                <span className="mt-2.5 font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
                   {month.name}
                 </span>
               </div>
