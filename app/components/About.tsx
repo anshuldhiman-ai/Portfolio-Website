@@ -2,8 +2,11 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import GlowCard from './GlowCard';
 import { GraduationCap, MapPin } from 'lucide-react';
+
+const AboutSculpture3D = dynamic(() => import('./three/AboutSculpture3D'), { ssr: false });
 
 const timeline = [
   {
@@ -150,8 +153,9 @@ export default function About() {
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.25 }}
-            whileHover={{ y: -4 }}
+            className="flex flex-col gap-5"
           >
+            <AboutSculpture3D />
             <GlowCard glow="#34d399" className="h-full p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-black/30">
               <div className="relative z-10">
                 <div className="font-tech mb-5 text-sm uppercase tracking-[0.24em] text-white/50">In one screen</div>
