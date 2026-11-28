@@ -99,7 +99,9 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="mb-4 text-center"
         >
-          <span className="text-sm tracking-widest uppercase text-white/45">Contact</span>
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+            05 / DIALOGUE &amp; COLLABORATION
+          </span>
         </motion.div>
 
         {/* Heading */}
@@ -107,18 +109,21 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 text-center"
+          className="text-4xl sm:text-6xl font-normal leading-tight tracking-tight mb-4 text-center"
+          style={{ color: 'var(--text-main)' }}
         >
-          <span className="font-handlee text-purple-400">Let's connect</span>
+          Something great{' '}
+          <span className="font-display italic text-cyan-400">starts with a hello</span>.
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-white/60 text-center mb-10"
+          className="text-center mb-10 max-w-xl mx-auto text-base sm:text-lg"
+          style={{ color: 'var(--text-secondary)' }}
         >
-          Open to internships, collaborations, or just a quick chat about AI projects.
+          Open to Summer 2026 machine learning internships, computer vision research, or engineering discussions.
         </motion.p>
 
         {/* Socials */}

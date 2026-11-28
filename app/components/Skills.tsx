@@ -27,7 +27,9 @@ export default function Skills() {
           transition={{ duration: 0.5 }}
           className="mb-4 text-center"
         >
-          <span className="text-sm uppercase tracking-widest text-white/45">Skills</span>
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+            03 / HOW I BUILD &amp; ENGINEER
+          </span>
         </motion.div>
 
         <motion.div
@@ -36,11 +38,12 @@ export default function Skills() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <h2 className="mb-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            What's actually shipped
+          <h2 className="mb-4 text-4xl sm:text-6xl font-normal leading-tight tracking-tight" style={{ color: 'var(--text-main)' }}>
+            How I work.{' '}
+            <span className="font-display italic text-cyan-400">From concept to verified impact.</span>
           </h2>
-          <p className="text-base leading-relaxed text-white/62">
-            Every tool below is in at least one project on my GitHub — nothing here is just a logo.
+          <p className="text-base sm:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            Every framework, vector index, and runtime below is actively deployed across my benchmarked systems.
           </p>
         </motion.div>
 

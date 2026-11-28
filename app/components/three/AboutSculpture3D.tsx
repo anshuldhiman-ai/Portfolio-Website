@@ -2,7 +2,7 @@
 
 import { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshDistortMaterial } from '@react-three/drei';
+import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -16,12 +16,12 @@ function SculptureMesh() {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (knotRef.current) {
-      knotRef.current.rotation.x = t * 0.25;
-      knotRef.current.rotation.y = t * 0.35;
+      knotRef.current.rotation.x = t * 0.22;
+      knotRef.current.rotation.y = t * 0.32;
     }
     if (cageRef.current) {
-      cageRef.current.rotation.x = -t * 0.15;
-      cageRef.current.rotation.y = t * 0.2;
+      cageRef.current.rotation.x = -t * 0.14;
+      cageRef.current.rotation.y = t * 0.18;
     }
   });
 
@@ -34,15 +34,13 @@ function SculptureMesh() {
       <directionalLight position={[4, 5, 4]} intensity={1.5} color="#ffffff" />
       <pointLight position={[-3, -3, 3]} intensity={1.4} color={accent} />
 
-      <Float speed={2} rotationIntensity={0.4} floatIntensity={0.6}>
+      <Float speed={1.8} rotationIntensity={0.3} floatIntensity={0.5}>
         <mesh ref={knotRef}>
-          <torusKnotGeometry args={[0.92, 0.28, 128, 24]} />
-          <MeshDistortMaterial
+          <torusKnotGeometry args={[0.92, 0.28, 96, 20]} />
+          <meshStandardMaterial
             color={primary}
-            roughness={0.18}
-            metalness={0.85}
-            distort={0.22}
-            speed={2.2}
+            roughness={0.16}
+            metalness={0.88}
           />
         </mesh>
 

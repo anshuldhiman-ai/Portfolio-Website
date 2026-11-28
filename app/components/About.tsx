@@ -95,7 +95,9 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="mb-4"
         >
-          <span className="text-sm uppercase tracking-widest text-white/45">About & Education</span>
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+            01 / THE PERSON BEHIND THE CODE
+          </span>
         </motion.div>
 
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -104,10 +106,11 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-6 text-4xl font-semibold tracking-tight sm:text-5xl"
+              className="mb-6 text-4xl sm:text-6xl font-normal leading-tight tracking-tight"
+              style={{ color: 'var(--text-main)' }}
             >
-              <span className="text-white">Who I </span>
-              <span className="font-handlee text-purple-300 hover:text-cyan-300 transition-colors duration-300">am</span>
+              Technology is the starting point.{' '}
+              <span className="font-display italic text-cyan-400">Solving real problems</span> is the point.
             </motion.h2>
 
             <motion.div

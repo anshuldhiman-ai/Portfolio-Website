@@ -120,7 +120,9 @@ export default function CodingStats() {
           transition={{ duration: 0.5 }}
           className="mb-4 text-center"
         >
-          <span className="text-sm tracking-widest uppercase" style={{ color: 'var(--section-label)' }}>Learning Track</span>
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+            04 / PRACTICE &amp; CONTINUOUS GROWTH
+          </span>
         </motion.div>
 
         {/* Heading */}
@@ -128,11 +130,15 @@ export default function CodingStats() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl font-semibold tracking-tight mb-10 text-center"
+          className="text-4xl sm:text-6xl font-normal leading-tight tracking-tight mb-4 text-center"
+          style={{ color: 'var(--text-main)' }}
         >
-          <span style={{ color: 'var(--text-main)' }}>Practice </span>
-          <span className="font-handlee text-cyan-400">stats</span>
+          Consistency is the{' '}
+          <span className="font-display italic text-cyan-400">foundation</span>.
         </motion.h2>
+        <p className="text-center text-base sm:text-lg mb-12 max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
+          Continuous daily algorithms, verified competitive programming metrics, and open source commits.
+        </p>
 
         {/* Dedicated LeetCode Progress & Submissions Heatmap Dashboard */}
         <LeetCodeProgress />

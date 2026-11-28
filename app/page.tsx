@@ -187,10 +187,32 @@ export default function Home() {
         <div className="section-divider" />
         <Contact />
 
-        <footer className="py-10 text-center" style={{ borderTop: '1px solid var(--footer-border)' }}>
-          <p className="text-xs" style={{ color: 'var(--footer-text)' }}>
-            Built with Next.js + Tailwind · Made to learn
-          </p>
+        <footer className="py-16 px-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div>
+              <div className="font-display text-3xl sm:text-4xl font-normal tracking-tight" style={{ color: 'var(--text-main)' }}>
+                Anshul Dhiman
+              </div>
+              <p className="font-mono text-xs mt-1 uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                AI / ML Engineer &amp; Systems Developer · LPU Phagwara, Punjab
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6">
+              <div className="font-mono text-xs flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span>IST (UTC +5:30) · Open for Summer 2026 Internships</span>
+              </div>
+
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="font-mono text-xs uppercase tracking-[0.16em] hover:text-cyan-400 transition-colors"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Back to top ↑
+              </button>
+            </div>
+          </div>
         </footer>
       </main>
 

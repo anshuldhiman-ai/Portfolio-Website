@@ -39,8 +39,8 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-4 text-center sm:text-left"
         >
-          <span className="font-tech text-xs uppercase tracking-[0.25em] text-cyan-300/80">
-            Engineered Systems & Impact
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+            02 / THE WORK. REAL-WORLD IMPACT.
           </span>
         </motion.div>
 
@@ -51,15 +51,22 @@ export default function Projects() {
           className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div>
-            <h2 className="mb-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-              <span className="text-white">Featured </span>
-              <span className="font-handlee text-cyan-300">architectures</span>
+            <h2 className="mb-4 text-4xl sm:text-6xl font-normal leading-tight tracking-tight" style={{ color: 'var(--text-main)' }}>
+              Ideas are a start.{' '}
+              <span className="font-display italic text-cyan-400">This is the work.</span>
             </h2>
-            <p className="max-w-2xl text-base leading-relaxed text-white/65">
+            <p className="max-w-2xl text-base sm:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               Production-oriented machine learning, computer vision, and evaluated RAG systems with verified benchmarks, architectural flows, and open source code.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2 text-xs text-white/70 backdrop-blur-xl">
+          <div
+            className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs backdrop-blur-xl"
+            style={{
+              borderColor: 'var(--border-main)',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-secondary)',
+            }}
+          >
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>{projects.length} Verified Implementations</span>
           </div>
