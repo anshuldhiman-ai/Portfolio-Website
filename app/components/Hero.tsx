@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Download, Github, Linkedin, Mail, Sparkles, Terminal as TerminalIcon, Cpu, Activity, ShieldCheck } from 'lucide-react';
+import MagneticButton from './MagneticButton';
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
@@ -121,25 +122,29 @@ export default function Hero() {
             transition={{ duration: 0.45, delay: 0.42 }}
             className="flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <motion.button
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="rounded-full bg-gradient-to-r from-white via-white/95 to-white/90 px-7 py-3 text-sm font-semibold text-black hover:shadow-xl hover:shadow-white/20 focus-visible:ring-2 focus-visible:ring-white/30 transition-all"
-            >
-              Explore Projects
-            </motion.button>
-            <motion.a
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              href="/Anshul_Dhiman_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3 text-sm font-medium text-white/80 hover:border-white/30 hover:bg-white/[0.08] hover:text-white backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-white/20 transition-all"
-            >
-              <Download className="h-4 w-4" />
-              Resume (PDF)
-            </motion.a>
+            <MagneticButton>
+              <motion.button
+                whileHover={{ scale: 1.04, y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                className="rounded-full bg-gradient-to-r from-white via-white/95 to-white/90 px-7 py-3 text-sm font-semibold text-black hover:shadow-xl hover:shadow-white/20 focus-visible:ring-2 focus-visible:ring-white/30 transition-all"
+              >
+                Explore Projects
+              </motion.button>
+            </MagneticButton>
+            <MagneticButton>
+              <motion.a
+                whileHover={{ scale: 1.04, y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                href="/Anshul_Dhiman_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3 text-sm font-medium text-white/80 hover:border-white/30 hover:bg-white/[0.08] hover:text-white backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-white/20 transition-all"
+              >
+                <Download className="h-4 w-4" />
+                Resume (PDF)
+              </motion.a>
+            </MagneticButton>
             <div className="flex items-center gap-2">
               {[
                 { icon: Github, href: 'https://github.com/anshuldhiman-ai', label: 'GitHub' },
