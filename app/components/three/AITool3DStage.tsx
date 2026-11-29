@@ -163,7 +163,20 @@ function SceneContent({ toolId, brandColor }: { toolId: string; brandColor?: str
 
       <Float speed={1.8} rotationIntensity={0.25} floatIntensity={0.5}>
         {toolId === 'claude-code' ? (
-          <RealClaude3DModel color={color} />
+          <group>
+            <RealClaude3DModel color={color} />
+            <Html
+              transform
+              distanceFactor={5.2}
+              position={[0, -2.1, 0]}
+              className="pointer-events-none select-none flex items-center justify-center"
+            >
+              <div className="flex items-center gap-2 rounded-xl bg-black/60 px-3.5 py-1.5 backdrop-blur-md border border-white/10 shadow-xl">
+                <img src="/assets/ai-tools/claude.webp" alt="Claude" className="h-5 w-5 object-contain" />
+                <span className="font-mono text-xs text-orange-300 font-semibold">Claude Code CLI</span>
+              </div>
+            </Html>
+          </group>
         ) : (
           <HolographicBrandBadge toolId={toolId} color={color} />
         )}

@@ -5,6 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import { Github, Code, Trophy, ExternalLink, Loader2, RefreshCw, Star } from 'lucide-react';
 import GlowCard from './GlowCard';
 import LeetCodeProgress from './LeetCodeProgress';
+import { useTheme } from '../context/ThemeContext';
 
 const PLATFORM_CONFIGS = {
   github: {
@@ -52,14 +53,17 @@ interface PlatformState {
 }
 
 const FALLBACK_STATS: Record<string, any> = {
-  github: { public_repos: 12, followers: 5, following: 8 },
-  leetcode: { totalSolved: 85, easySolved: 50, mediumSolved: 32 },
+  github: { public_repos: 54, followers: 5, following: 8 },
+  leetcode: { totalSolved: 28, easySolved: 23, mediumSolved: 5 },
   hackerrank: { badges: 8, stars: 15, solved: 45 },
 };
 
 export default function CodingStats() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [stats, setStats] = useState<Record<string, PlatformState>>({
     github: { data: null, loading: true, error: false },
     leetcode: { data: null, loading: true, error: false },
@@ -86,28 +90,18 @@ export default function CodingStats() {
       })));
   };
 
-  const fetchGitHub = () => fetchPlatform('github');
-  const fetchLeetCode = () => fetchPlatform('leetcode');
-  const fetchHackerRank = () => fetchPlatform('hackerrank', (data) => ({
-    ...data.totals,
-    badgeList: data.badges,
-    certificateList: data.certificates,
-  }));
-
   useEffect(() => {
-    fetchGitHub();
-    fetchLeetCode();
-    fetchHackerRank();
+    fetchPlatform('github');
+    fetchPlatform('leetcode');
+    fetchPlatform('hackerrank', (data) => ({
+      ...data.totals,
+      badgeList: data.badges,
+      certificateList: data.certificates,
+    }));
   }, []);
 
   const handleOpen = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleRetry = (platform: string) => {
-    if (platform === 'github') fetchGitHub();
-    else if (platform === 'leetcode') fetchLeetCode();
-    else if (platform === 'hackerrank') fetchHackerRank();
   };
 
   return (
@@ -140,12 +134,64 @@ export default function CodingStats() {
           Continuous daily algorithms, verified competitive programming metrics, and open source commits.
         </p>
 
-        {/* Dedicated LeetCode Progress & Submissions Heatmap Dashboard */}
+        {/* 05 — GITHUB SIGNAL (FROM OFFICIAL README) */}
+        <div className="w-full max-w-4xl mx-auto mb-14">
+          <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center">
+              <img
+                src="/assets/fonts/heading-05-github.svg"
+                height="32"
+                alt="05 — GITHUB SIGNAL"
+                className="h-8 w-auto filter drop-shadow-md"
+                style={{ filter: isLight ? 'invert(1) hue-rotate(180deg)' : 'none' }}
+              />
+            </div>
+            <a
+              href="https://github.com/anshuldhiman-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 font-mono text-xs text-blue-400 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all"
+            >
+              <span>github.com/anshuldhiman-ai</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div
+            className="rounded-3xl border p-6 sm:p-8 shadow-2xl backdrop-blur-2xl flex flex-col items-center justify-center gap-6"
+            style={{
+              backgroundColor: 'var(--bg-card-solid)',
+              borderColor: 'var(--border-main)',
+            }}
+          >
+            <div className="flex flex-wrap items-center justify-center gap-4 w-full">
+              <img
+                src="https://github-readme-stats.vercel.app/api?username=anshuldhiman-ai&show_icons=true&hide_border=true&bg_color=0B0F14&title_color=F8FAFC&icon_color=60A5FA&text_color=FFFFFF&ring_color=60A5FA&hide_title=false&include_all_commits=true&show_owner=true&rank_icon=github"
+                alt="GitHub Stats"
+                className="rounded-xl max-w-full h-auto"
+                loading="lazy"
+              />
+              <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=anshuldhiman-ai&layout=compact&hide_border=true&bg_color=0B0F14&title_color=F8FAFC&text_color=FFFFFF&langs_count=8&hide_progress=false"
+                alt="Top Languages"
+                className="rounded-xl max-w-full h-auto"
+                loading="lazy"
+              />
+            </div>
+            <img
+              src="https://github-readme-streak-stats.herokuapp.com/?user=anshuldhiman-ai&hide_border=true&background=0B0F14&ring=60A5FA&fire=60A5FA&currStreakLabel=60A5FA&sideLabels=FFFFFF&dates=CCCCCC&theme=dark"
+              alt="GitHub Streak Stats"
+              className="rounded-xl max-w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        {/* 06 LEETCODE & 07 3D CONTRIBUTION GRAPH */}
         <LeetCodeProgress />
 
-        {/* GitHub & HackerRank Platform Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-6">
-          {/* GitHub Card */}
+        {/* Competitive Platform Badges */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-10">
           <PlatformCard
             config={PLATFORM_CONFIGS.github}
             stats={stats.github}
@@ -153,18 +199,16 @@ export default function CodingStats() {
             isInView={isInView}
             delay={0}
             onOpen={handleOpen}
-            onRetry={() => handleRetry('github')}
+            onRetry={() => fetchPlatform('github')}
           />
-
-          {/* HackerRank Card */}
           <PlatformCard
             config={PLATFORM_CONFIGS.hackerrank}
             stats={stats.hackerrank}
-            url="https://www.hackerrank.com/anshul_dhiman_ml"
+            url="https://www.hackerrank.com/profile/anshuldhiman_ai"
             isInView={isInView}
             delay={0.1}
             onOpen={handleOpen}
-            onRetry={() => handleRetry('hackerrank')}
+            onRetry={() => fetchPlatform('hackerrank')}
           />
         </div>
       </div>
@@ -187,97 +231,50 @@ function PlatformCard({ config, stats, url, isInView, delay, onOpen, onRetry }: 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay }}
-      className="group relative h-full"
+      whileHover={{ y: -4 }}
     >
-      <GlowCard
-        glow={config.color}
-        enableTilt={true}
-        tiltMaxAngle={7}
-        className="flex h-full flex-col justify-between p-6 cursor-pointer"
-        onClick={() => onOpen(url)}
-      >
-        <div>
-          {/* Header */}
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-3">
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10"
-                style={{ backgroundColor: config.bg, color: config.color }}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-              <span className="text-lg font-semibold" style={{ color: 'var(--text-main)' }}>{config.name}</span>
-            </div>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpen(url);
-              }}
-              className="p-2 rounded-lg hover:bg-opacity-10 transition-all"
-              style={{ color: 'var(--text-muted)' }}
-              aria-label={`Visit ${config.name}`}
+      <GlowCard glow={config.color} className="p-6 transition-all duration-300">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded-xl"
+              style={{ backgroundColor: config.bg, color: config.color }}
             >
-              <ExternalLink className="w-4 h-4" />
-            </button>
+              <Icon className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-semibold text-white">{config.name}</h3>
+              <span className="font-mono text-[10px] text-white/50">Verified Profile</span>
+            </div>
           </div>
-
-          {/* Stats */}
-          {stats.loading ? (
-            <div className="flex items-center justify-center h-20">
-              <Loader2 className="w-6 h-6 text-white/50 animate-spin" />
-            </div>
-          ) : stats.error ? (
-            <div className="text-center py-4 space-y-3">
-              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Couldn&apos;t load stats</p>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRetry();
-                }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm transition-colors focus-visible:ring-2 focus-visible:ring-white/20"
-                style={{
-                  backgroundColor: 'var(--btn-bg)',
-                  borderColor: 'var(--btn-border)',
-                  color: 'var(--btn-text)',
-                }}
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Try again
-              </button>
-            </div>
-          ) : stats.data ? (
-            <div className="grid grid-cols-3 gap-3 my-2">
-              {config.stats.map((stat: any) => {
-                const value = stats.data[stat.key] ?? 0;
-
-                return (
-                  <div key={stat.key} className="text-center">
-                    <div
-                      className="text-2xl font-bold tabular-nums"
-                      style={{ color: stat.color }}
-                    >
-                      {typeof value === 'number' ? value.toLocaleString() : value}
-                    </div>
-                    <div className="text-[10px] uppercase tracking-wider mt-1 font-tech" style={{ color: 'var(--text-muted)' }}>
-                      {stat.label}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
+          <button
+            onClick={() => onOpen(url)}
+            className="p-1.5 rounded-lg text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+            title={`Open ${config.name}`}
+          >
+            <ExternalLink className="h-4 w-4" />
+          </button>
         </div>
 
-        {/* Footer */}
-        <div className="mt-4 pt-4 border-t flex items-center justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
-          <span className="text-xs group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 truncate max-w-[200px]" style={{ color: 'var(--text-muted)' }}>
-            {url.replace('https://', '')}
-          </span>
-          <ExternalLink className="w-3.5 h-3.5 group-hover:text-cyan-300 transition-colors shrink-0" style={{ color: 'var(--text-muted)' }} />
-        </div>
+        {stats.loading ? (
+          <div className="flex h-20 items-center justify-center">
+            <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-2">
+            {config.stats.map((s: any) => (
+              <div key={s.key} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 text-center">
+                <div className="font-mono text-base font-bold text-white">
+                  {stats.data?.[s.key] ?? '—'}
+                </div>
+                <div className="font-mono text-[10px] uppercase text-white/50">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </GlowCard>
     </motion.div>
   );

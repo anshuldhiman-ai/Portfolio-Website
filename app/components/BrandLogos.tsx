@@ -10,87 +10,67 @@ export default function BrandLogo({ id, className = 'w-6 h-6', size = 24 }: Bran
   const normId = id.toLowerCase().replace(/[^a-z0-9]/g, '');
 
   switch (normId) {
-    // Anthropic Claude
+    // Official Claude Image from user's assets
     case 'claudecode':
     case 'claude':
       return (
-        <svg
+        <img
+          src="/assets/ai-tools/claude.webp"
+          alt="Claude Code"
           width={size}
           height={size}
-          viewBox="0 0 256 256"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path
-            fill="#D97757"
-            d="m50.228 170.321l50.357-28.257l.843-2.463l-.843-1.361h-2.462l-8.426-.518l-28.775-.778l-24.952-1.037l-24.175-1.296l-6.092-1.297L0 125.796l.583-3.759l5.12-3.434l7.324.648l16.202 1.101l24.304 1.685l17.629 1.037l26.118 2.722h4.148l.583-1.685l-1.426-1.037l-1.101-1.037l-25.147-17.045l-27.22-18.017l-14.258-10.37l-7.713-5.25l-3.888-4.925l-1.685-10.758l7-7.713l9.397.649l2.398.648l9.527 7.323l20.35 15.75L94.817 91.9l3.889 3.24l1.555-1.102l.195-.777l-1.75-2.917l-14.453-26.118l-15.425-26.572l-6.87-11.018l-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426l4.472 3.888l6.61 15.101l10.694 23.786l16.591 32.34l4.861 9.592l2.592 8.879l.973 2.722h1.685v-1.556l1.36-18.211l2.528-22.36l2.463-28.776l.843-8.1l4.018-9.722l7.971-5.25l6.222 2.981l5.12 7.324l-.713 4.73l-3.046 19.768l-5.962 30.98l-3.889 20.739h2.268l2.593-2.593l10.499-13.934l17.628-22.036l7.778-8.749l9.073-9.657l5.833-4.601h11.018l8.1 12.055l-3.628 12.443l-11.342 14.388l-9.398 12.184l-13.48 18.147l-8.426 14.518l.778 1.166l2.01-.194l30.46-6.481l16.462-2.982l19.637-3.37l8.88 4.148l.971 4.213l-3.5 8.62l-20.998 5.184l-24.628 4.926l-36.682 8.685l-.454.324l.519.648l16.526 1.555l7.065.389h17.304l32.21 2.398l8.426 5.574l5.055 6.805l-.843 5.184l-12.962 6.611l-17.498-4.148l-40.83-9.721l-14-3.5h-1.944v1.167l11.666 11.406l21.387 19.314l26.767 24.887l1.36 6.157l-3.434 4.86l-3.63-.518l-23.526-17.693l-9.073-7.972l-20.545-17.304h-1.36v1.814l4.73 6.935l25.017 38.625l.843 6.092l-4.148 5.379l-4.796-.843l-18.795-26.637l-15.684-21.517l-1.102.778v1.62l1.685 10.434l3.694 22.878l1.426 10.823l.389 7.388l-2.463 6.027l-5.379 2.593l-6.027-2.723l-3.565-7.971l-5.638-34.933l-2.074-13.869h-1.555l-.584 1.555l-6.869 19.897l-13.416 38.822l-4.666 5.379l-6.028-1.556l-3.694-5.379l1.685-6.61l7.324-20.091l10.823-31.11l2.463-7.258l-.583-.973l-1.361.325l-20.934 16.331l-36.035 28.517l-8.49 2.916l-5.185-3.37l.454-6.61l4.86-4.667l25.471-19.508l21.323-16.786l-1.102-1.361z"
-          />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
-    // Cursor
-    case 'cursor':
-      return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path
-            d="M16 2L3 9.5V22.5L16 30L29 22.5V9.5L16 2Z"
-            stroke="#22D3EE"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M16 2V30M3 9.5L29 22.5M29 9.5L3 22.5"
-            stroke="#22D3EE"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-            opacity="0.6"
-          />
-        </svg>
-      );
-
-    // Antigravity CLI
+    // Official Antigravity from user's assets
     case 'antigravity':
     case 'antigravitycli':
       return (
-        <svg
+        <img
+          src="/assets/ai-tools/antigravity.webp"
+          alt="Antigravity"
           width={size}
           height={size}
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <circle cx="16" cy="16" r="13" stroke="#38BDF8" strokeWidth="2" strokeDasharray="3 3" />
-          <circle cx="16" cy="16" r="8" stroke="#818CF8" strokeWidth="2.2" />
-          <circle cx="16" cy="16" r="3.5" fill="#38BDF8" />
-          <line x1="16" y1="3" x2="16" y2="29" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
-          <line x1="3" y1="16" x2="29" y2="16" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
-    // Cognition Devin
-    case 'devin':
+    // Official Cursor from user's assets
+    case 'cursor':
       return (
-        <svg
+        <img
+          src="/assets/ai-tools/cursor.svg"
+          alt="Cursor"
           width={size}
           height={size}
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <rect x="2" y="2" width="28" height="28" rx="7" fill="#064E3B" stroke="#10B981" strokeWidth="2" />
-          <path d="M10 11L16 16L10 21" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="18" y="19" width="5" height="2.5" rx="1" fill="#10B981" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
+      );
+
+    // Official Devin from user's assets
+    case 'devin':
+      return (
+        <img
+          src="/assets/ai-tools/devin.svg"
+          alt="Devin"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
+      );
+
+    // Official Codex / ChatGPT from user's assets
+    case 'codex':
+    case 'chatgpt':
+      return (
+        <img
+          src="/assets/ai-tools/chatgpt-logo.webp"
+          alt="Codex"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
       );
 
     // GitHub Copilot
@@ -134,69 +114,53 @@ export default function BrandLogo({ id, className = 'w-6 h-6', size = 24 }: Bran
     // Python Official Logo
     case 'python':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+          alt="Python"
           width={size}
           height={size}
-          viewBox="0 0 128 128"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path
-            d="M63.39 2.5c-15.65 0-25.04 6.78-25.04 19.98v14.99h25.7v3.74H25.04C10.74 41.21 0 51.57 0 65.51c0 14.82 12.3 24.32 26.69 24.32h7.02V77.78c0-8.99 7.74-16.71 16.9-16.71h25.75c7.63 0 13.9-6.31 13.9-13.97V22.48c0-12.72-10.76-19.98-26.87-19.98zm-13.5 7.64a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8z"
-            fill="#387EB8"
-          />
-          <path
-            d="M64.61 125.5c15.65 0 25.04-6.78 25.04-19.98V90.53h-25.7v-3.74h39.01c14.3 0 25.04-10.36 25.04-24.3 0-14.82-12.3-24.32-26.69-24.32h-7.02v12.05c0 8.99-7.74 16.71-16.9 16.71H51.64c-7.63 0-13.9 6.31-13.9 13.97v24.62c0 12.72 10.76 19.98 26.87 19.98zm13.5-7.64a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8z"
-            fill="#FFE052"
-          />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
     // C++ Official Logo
     case 'cpp':
-    case 'c':
+    case 'cplusplus':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
+          alt="C++"
           width={size}
           height={size}
-          viewBox="0 0 128 128"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path
-            d="M117.3 33.3L67.6 4.6c-2.2-1.3-4.9-1.3-7.1 0L10.7 33.3c-2.2 1.3-3.6 3.6-3.6 6.1v57.3c0 2.5 1.4 4.9 3.6 6.1l49.8 28.7c2.2 1.3 4.9 1.3 7.1 0l49.8-28.7c2.2-1.3 3.6-3.6 3.6-6.1V39.4c0-2.5-1.4-4.8-3.7-6.1z"
-            fill="#00599C"
-          />
-          <path
-            d="M87.4 78.4c-4.1 6.8-11.5 11.4-20 11.4-13 0-23.5-10.5-23.5-23.5S54.4 42.8 67.4 42.8c8.3 0 15.6 4.3 19.8 10.8l11.4-6.6C92.3 36.4 80.7 30 67.4 30 47.9 30 32 45.9 32 65.4s15.9 35.4 35.4 35.4c13.1 0 24.6-6.3 31.4-16.1l-11.4-6.3z"
-            fill="#FFF"
-          />
-          <path d="M96 60h-4v-4h-4v4h-4v4h4v4h4v-4h4v-4zM116 60h-4v-4h-4v4h-4v4h4v4h4v-4h4v-4z" fill="#004482" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
+      );
+
+    // C Official Logo
+    case 'c':
+      return (
+        <img
+          src="/assets/platforms/c.svg"
+          alt="C"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
       );
 
     // PyTorch Official Logo
     case 'pytorch':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg"
+          alt="PyTorch"
           width={size}
           height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path
-            d="M13.4 2.8a6.5 6.5 0 0 1 4.7 6.2c0 3.6-3 6.6-6.6 6.6S5 12.6 5 9a6.5 6.5 0 0 1 2.2-4.9l-1.4-1.4A8.5 8.5 0 0 0 3 9c0 4.7 3.8 8.6 8.5 8.6s8.5-3.9 8.5-8.6c0-3.3-1.8-6.1-4.5-7.5l-2.1 1.3z"
-            fill="#EE4C2C"
-          />
-          <circle cx="15.8" cy="4.2" r="1.5" fill="#EE4C2C" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
-    // OpenCV Official Logo
+    // OpenCV
     case 'opencv':
       return (
         <svg
@@ -216,103 +180,101 @@ export default function BrandLogo({ id, className = 'w-6 h-6', size = 24 }: Bran
     // Docker Official Logo
     case 'docker':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+          alt="Docker"
           width={size}
           height={size}
-          viewBox="0 0 24 24"
-          fill="#2496ED"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.186.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.136a.186.186 0 00-.186.185v1.888c0 .102.084.185.186.185m-2.928 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H2.208a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185M23.79 10.99c-.438-.3-1.425-.436-2.45-.198-.184-.668-.574-1.266-1.134-1.72-.095-.08-.23-.07-.323.016l-.887.82c-.09.083-.098.22-.016.31.782.868 1.043 2.062.705 3.238-.344 1.196-1.332 2.155-2.585 2.508-3.085.87-8.15.894-11.666-.888-.337-.17-.68-.198-.958-.08-.28.117-.463.376-.48.683-.075 1.347.382 2.766 1.252 3.886 1.488 1.916 3.96 2.946 7.152 2.946 5.86 0 10.662-3.15 11.455-8.528.028-.194.045-.39.052-.587.697-.48 1.226-1.173 1.48-1.996.064-.204-.047-.41-.247-.49" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
     // React Official Logo
     case 'react':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+          alt="React"
           width={size}
           height={size}
-          viewBox="0 0 115.3 100"
-          fill="#00D8FF"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <ellipse cx="57.7" cy="50" rx="10.8" ry="10.8" />
-          <path
-            d="M57.7 0c-15.3 0-28.5 7.7-36.8 19.8-8.2 12.1-10.7 27.6-6.7 42.6 4.1 15 14.8 27.2 29 33.3 4.5 1.9 9.3 3 14.4 3s9.9-1 14.4-3c14.2-6.1 24.9-18.3 29-33.3 4.1-15 1.6-30.5-6.7-42.6C98.4 7.7 85.2 0 69.9 0h-12.2zm0 6.7c13.2 0 24.6 6.7 31.7 17.2 7.1 10.5 9.3 23.9 5.8 36.9-3.5 13-12.8 23.6-25.1 28.8-3.9 1.7-8.1 2.6-12.4 2.6s-8.5-.9-12.4-2.6C33 84.4 23.7 73.8 20.2 60.8c-3.5-13-1.3-26.4 5.8-36.9 7.1-10.5 18.5-17.2 31.7-17.2z"
-            fill="none"
-            stroke="#00D8FF"
-            strokeWidth="4.5"
-          />
-          <path
-            d="M8.2 21.4C-.6 34-2.4 49.8 3.5 64.1c5.9 14.3 18.4 24.9 33.7 28.5 4.8 1.1 9.8 1.3 14.8.4 5-.9 9.7-2.9 13.9-5.7 13.2-8.8 21.4-23.2 22.4-38.8 1-15.7-5.3-30.9-16.9-41.2C59.8 17 44.6 15.3 30.3 21.2L8.2 21.4z"
-            fill="none"
-            stroke="#00D8FF"
-            strokeWidth="4.5"
-            transform="rotate(60 57.7 50)"
-          />
-          <path
-            d="M8.2 21.4C-.6 34-2.4 49.8 3.5 64.1c5.9 14.3 18.4 24.9 33.7 28.5 4.8 1.1 9.8 1.3 14.8.4 5-.9 9.7-2.9 13.9-5.7 13.2-8.8 21.4-23.2 22.4-38.8 1-15.7-5.3-30.9-16.9-41.2C59.8 17 44.6 15.3 30.3 21.2L8.2 21.4z"
-            fill="none"
-            stroke="#00D8FF"
-            strokeWidth="4.5"
-            transform="rotate(120 57.7 50)"
-          />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
     // FastApi Official Logo
     case 'fastapi':
       return (
-        <svg
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
+          alt="FastAPI"
           width={size}
           height={size}
-          viewBox="0 0 24 24"
-          fill="#059669"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.096 4.932l4.89 8.214-5.27.001 2.378 5.921-6.19-9.136 4.192.001-2.001-5.001h2.001z" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
+      );
+
+    // MongoDB Official Logo
+    case 'mongodb':
+    case 'mongo':
+      return (
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+          alt="MongoDB"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
       );
 
     // GitHub Official Logo
     case 'git':
     case 'github':
       return (
-        <svg
+        <img
+          src="/assets/social/github.svg"
+          alt="GitHub"
           width={size}
           height={size}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
-    // Three.js Official Triangle
-    case 'threejs':
+    // LeetCode Logo
+    case 'leetcode':
       return (
-        <svg
+        <img
+          src="/assets/platforms/Leetcode.png"
+          alt="LeetCode"
           width={size}
           height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          xmlns="http://www.w3.org/2000/svg"
-          className={className}
-        >
-          <path d="M12 2L2 22h20L12 2z" strokeLinejoin="round" />
-          <path d="M12 2v20M2 22l10-10M22 22l-10-10" opacity="0.6" />
-        </svg>
+          className={`object-contain ${className}`}
+        />
       );
 
-    // Default Fallback
+    // HackerRank Logo
+    case 'hackerrank':
+      return (
+        <img
+          src="/assets/platforms/hackerrank.png"
+          alt="HackerRank"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
+      );
+
+    // LinkedIn Logo
+    case 'linkedin':
+      return (
+        <img
+          src="/assets/social/linkedin.svg"
+          alt="LinkedIn"
+          width={size}
+          height={size}
+          className={`object-contain ${className}`}
+        />
+      );
+
     default:
       return (
         <div
