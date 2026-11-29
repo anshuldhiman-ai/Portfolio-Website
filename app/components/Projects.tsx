@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { projects, Project } from '../data/projects';
 import { Github, ExternalLink, X, Cpu, Gauge, Lightbulb, Wrench, ArrowUpRight, Activity, CheckCircle2, UserCheck } from 'lucide-react';
 import GlowCard from './GlowCard';
+import BrandLogo from './BrandLogos';
 
 const projectColors = [
   { gradient: 'from-violet-400 to-cyan-300', accent: '#a78bfa', glow: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.08)' },
@@ -271,12 +272,17 @@ function ProjectCard({
       >
         <div className="relative z-10 flex flex-col h-full justify-between">
           <div>
-            {/* Header: Role & Date */}
+            {/* Header: Moncy-Style Index, Role & Date */}
             <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/25 bg-purple-500/10 px-3 py-1 font-tech text-[10px] font-semibold uppercase tracking-wider text-purple-200">
-                <UserCheck className="h-3 w-3 text-cyan-300" />
-                {project.role}
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="font-mono text-xl font-bold" style={{ color: colors.accent }}>
+                  0{index + 1}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/25 bg-purple-500/10 px-3 py-1 font-tech text-[10px] font-semibold uppercase tracking-wider text-purple-200">
+                  <UserCheck className="h-3 w-3 text-cyan-300" />
+                  {project.role}
+                </span>
+              </div>
               <span className="font-mono text-xs text-white/45">{project.date}</span>
             </div>
 
@@ -305,15 +311,16 @@ function ProjectCard({
             </div>
           </div>
 
-          {/* Footer: Tech Stack & Actions */}
+          {/* Footer: Tech Stack with Real Logos & Actions */}
           <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               {project.tech.slice(0, 3).map((t) => (
                 <span
                   key={t}
-                  className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/60"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-white/70"
                 >
-                  {t}
+                  <BrandLogo id={t} size={11} />
+                  <span>{t}</span>
                 </span>
               ))}
               {project.tech.length > 3 && (

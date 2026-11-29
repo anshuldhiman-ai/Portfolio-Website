@@ -33,13 +33,13 @@ export default function Navigation() {
         return;
       }
 
-      const sections = ['contact', 'coding-stats', 'certificates', 'blog', 'tools', 'skills', 'projects', 'about'];
+      const sections = ['contact', 'coding-stats', 'certificates', 'blog', 'tools', 'skills', 'projects', 'what-i-do', 'about'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= 200 && rect.bottom >= 120) {
-          setActiveSection(section === 'tools' ? 'skills' : section);
+          setActiveSection(section === 'tools' ? 'skills' : section === 'what-i-do' ? 'about' : section);
           return;
         }
       }
