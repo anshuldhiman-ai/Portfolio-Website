@@ -143,43 +143,6 @@ export default function CodingStats() {
         {/* Dedicated LeetCode Progress & Submissions Heatmap Dashboard */}
         <LeetCodeProgress />
 
-        {/* 07 — 3D Contribution Graph */}
-        <div className="w-full max-w-3xl mx-auto my-10">
-          <div className="mb-5 flex items-center justify-between">
-            <h3 className="font-sans text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-3" style={{ color: 'var(--text-main)' }}>
-              <span className="font-mono text-purple-400">07 —</span>
-              <span>3D CONTRIBUTION GRAPH</span>
-            </h3>
-            <a
-              href="https://github.com/anshuldhiman-ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono hover:text-cyan-300"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <span>github.com/anshuldhiman-ai</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
-          <a
-            href="https://github.com/anshuldhiman-ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block overflow-hidden rounded-2xl border p-3 shadow-2xl backdrop-blur-xl transition-transform duration-300 hover:scale-[1.01]"
-            style={{
-              backgroundColor: 'var(--bg-card-solid)',
-              borderColor: 'var(--border-main)',
-            }}
-          >
-            <img
-              src="/profile-3d-contrib/profile-night-rainbow.svg"
-              alt="3D Contribution Graph"
-              className="w-full h-auto rounded-xl"
-              loading="lazy"
-            />
-          </a>
-        </div>
-
         {/* GitHub & HackerRank Platform Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-6">
           {/* GitHub Card */}
