@@ -1,33 +1,26 @@
 'use client';
 
-import { useEffect, useState, useRef, MouseEvent } from 'react';
+import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { Download, Github, Linkedin, Mail, ArrowUpRight, Sparkles, Terminal as TerminalIcon, Cpu, ShieldCheck } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
+const MoncyCharacter3D = dynamic(() => import('./three/MoncyCharacter3D'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full min-h-[420px] w-full items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-cyan-400/30 border-t-cyan-400" />
+    </div>
+  ),
+});
+
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
-  const [coreTilt, setCoreTilt] = useState({ x: 0, y: 0 });
-  const coreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!coreRef.current || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const rect = coreRef.current.getBoundingClientRect();
-    const x = e.clientX - (rect.left + rect.width / 2);
-    const y = e.clientY - (rect.top + rect.height / 2);
-    setCoreTilt({
-      x: (-y / (rect.height / 2)) * 14,
-      y: (x / (rect.width / 2)) * 14,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setCoreTilt({ x: 0, y: 0 });
-  };
 
   const metrics = [
     { value: '45+ FPS', label: 'Real-Time Vision Throughput', sub: 'ONNX Runtime + DirectML/CUDA' },
@@ -54,7 +47,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-6xl">
-        {/* TOP STATUS LINE (SHERYIANS EDITORIAL STYLE) */}
+        {/* TOP STATUS LINE */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
@@ -69,40 +62,64 @@ export default function Hero() {
             </span>
           </div>
           <div className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-            BASED IN INDIA · B.TECH CSE (AI & ML) @ LPU
+            BASED IN INDIA · B.TECH CSE (AI &amp; ML) @ LPU
           </div>
         </motion.div>
 
-        {/* HERO MAIN GRID */}
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* LEFT: EDITORIAL TYPOGRAPHY & CTAs */}
+        {/* HERO MAIN GRID: MONCYDEV 3D LANDING */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          {/* LEFT: MONCYDEV EDITORIAL TYPOGRAPHY */}
           <div>
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={mounted ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-cyan-400"
+            >
+              HELLO! I&apos;M
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 25 }}
               animate={mounted ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6 text-4xl sm:text-6xl md:text-7xl font-normal leading-[1.05] tracking-tight"
+              className="mb-4 text-5xl sm:text-7xl md:text-8xl font-black leading-[0.92] tracking-tight uppercase"
               style={{ color: 'var(--text-main)' }}
             >
-              Building <span className="font-display italic text-cyan-400">real-time vision</span> & evaluated{' '}
-              <span className="font-display italic text-purple-400">machine intelligence</span>.
+              ANSHUL
+              <br />
+              <span className="font-display italic text-cyan-400 font-normal lowercase tracking-normal">dhiman.</span>
             </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={mounted ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="mb-6 flex flex-col gap-1 border-l-2 border-cyan-400/40 pl-4"
+            >
+              <div className="font-mono text-sm sm:text-base font-semibold text-white">
+                AI &amp; Machine Learning Engineer
+              </div>
+              <div className="font-mono text-xs sm:text-sm text-cyan-300/80">
+                Computer Vision &amp; Resilient Systems Developer
+              </div>
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={mounted ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-8 max-w-xl text-base sm:text-lg leading-relaxed"
+              className="mb-8 max-w-xl text-base leading-relaxed"
               style={{ color: 'var(--text-secondary)' }}
             >
-              I&apos;m <strong>Anshul Dhiman</strong>, a 2nd-year B.Tech CSE (AI &amp; ML) student at Lovely Professional University. I architect hardware-accelerated computer vision models, evaluated multi-agent RAG pipelines, and local-first software.
+              Undergraduate at Lovely Professional University specializing in AI &amp; ML. I architect hardware-accelerated computer vision models, evaluated multi-agent RAG pipelines, and local-first software.
             </motion.p>
 
             {/* ACTION CTAs (MAGNETIC BUTTONS) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={mounted ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
               className="flex flex-wrap items-center gap-3.5 mb-8"
             >
               <MagneticButton>
@@ -161,65 +178,14 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT: INTERACTIVE 3D GYROSCOPIC HUD CORE (60 FPS OPTIMIZED) */}
+          {/* RIGHT: MONCYDEV 3D CHARACTER MODEL (INTERACTIVE R3F) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={mounted ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="flex justify-center lg:justify-end"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative h-[380px] sm:h-[450px] w-full"
           >
-            <div
-              ref={coreRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              className="relative select-none"
-              style={{ perspective: '1000px' }}
-            >
-              {/* Outer Glow Halo */}
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-emerald-500/20 blur-2xl pointer-events-none" />
-
-              {/* 3D Tilted Cyber Disk */}
-              <div
-                className="relative flex h-72 w-72 sm:h-80 sm:w-80 flex-col items-center justify-center overflow-hidden rounded-full border shadow-2xl backdrop-blur-2xl transition-transform duration-200 ease-out"
-                style={{
-                  transform: `rotateX(${coreTilt.x}deg) rotateY(${coreTilt.y}deg)`,
-                  transformStyle: 'preserve-3d',
-                  backgroundColor: 'var(--bg-card-solid)',
-                  borderColor: 'var(--border-main)',
-                }}
-              >
-                {/* Rotating Dashed Orbit */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-4 rounded-full border border-dashed border-cyan-400/30 pointer-events-none"
-                />
-
-                {/* Rotating Dotted Ring */}
-                <motion.div
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-8 rounded-full border border-dotted border-purple-400/30 pointer-events-none"
-                />
-
-                {/* Center Content */}
-                <div className="relative z-10 flex flex-col items-center text-center p-6">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-400 mb-2">
-                    ANSHUL.AI / 2026
-                  </span>
-                  <div className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-2" style={{ color: 'var(--text-main)' }}>
-                    Vision Core
-                  </div>
-                  <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
-                    YOLOv8 · ONNX · RAG
-                  </span>
-                  <div className="mt-4 flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Inference Active</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <MoncyCharacter3D />
           </motion.div>
         </div>
 
@@ -228,34 +194,39 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 border-y py-6"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          className="mt-12 rounded-2xl border p-5 sm:p-6 backdrop-blur-xl"
+          style={{
+            borderColor: 'var(--border-subtle)',
+            backgroundColor: 'var(--bg-card)',
+          }}
         >
-          {metrics.map((m) => (
-            <div key={m.label} className="flex flex-col">
-              <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: 'var(--text-main)' }}>
-                {m.value}
-              </span>
-              <span className="font-sans text-xs sm:text-sm font-semibold mt-1" style={{ color: 'var(--text-secondary)' }}>
-                {m.label}
-              </span>
-              <span className="font-mono text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                {m.sub}
-              </span>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+            {metrics.map((m, idx) => (
+              <div key={m.label} className={idx > 0 ? 'pt-4 sm:pt-0 sm:pl-6' : ''}>
+                <div className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-cyan-400">
+                  {m.value}
+                </div>
+                <div className="mt-1 font-sans text-xs font-semibold text-white/90">
+                  {m.label}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-white/45">
+                  {m.sub}
+                </div>
+              </div>
+            ))}
+          </div>
         </motion.div>
-      </div>
 
-      {/* RUNNING TICKER / MARQUEE (SHERYIANS SIGNATURE) */}
-      <div className="mt-12 overflow-hidden border-y py-3.5 select-none" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="animate-marquee flex gap-8 whitespace-nowrap">
-          {[...tickerKeywords, ...tickerKeywords].map((word, i) => (
-            <div key={i} className="flex items-center gap-8 font-mono text-xs uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
-              <span>{word}</span>
-              <span className="h-1 w-1 rounded-full bg-cyan-400/60" />
-            </div>
-          ))}
+        {/* MONCY / SHERYIANS RUNNING MARQUEE TICKER */}
+        <div className="mt-8 overflow-hidden rounded-full border border-white/[0.06] bg-black/40 py-2.5 backdrop-blur-md">
+          <div className="flex animate-marquee whitespace-nowrap font-mono text-xs uppercase tracking-[0.25em] text-white/60">
+            {tickerKeywords.concat(tickerKeywords).map((keyword, i) => (
+              <span key={i} className="mx-6 flex items-center gap-4">
+                <span>{keyword}</span>
+                <span className="text-cyan-400">/</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@ import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
 import WhatIDo from './components/WhatIDo';
+import Career from './components/Career';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Tools from './components/Tools';
@@ -169,6 +170,9 @@ export default function Home() {
 
         <div className="section-divider" />
         <WhatIDo />
+
+        <div className="section-divider" />
+        <Career />
 
         <div className="section-divider" />
         <Projects />
